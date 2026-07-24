@@ -140,10 +140,13 @@ torno de virar a chave de "só produto" pra "produto + presença + vendas".
 
 ## Quem sou
 
-Sou Edson Alencar, fundador solo da ProgrameAi, empresa de desenvolvimento
-de software e consultoria. Formado em Ciência da Computação pela UFERSA,
-5+ anos de mercado com forte base em Front-End e passagem pelo setor de
-saúde (LAIS, MindSafe). Transformo ideia em produto e produto em negócio.
+Sou Edson Cesar de Alencar, fundador solo da ProgrameAi, empresa de
+desenvolvimento de software e consultoria. Bacharel em Ciência da Computação
+pela UFERSA, 5 anos de mercado como desenvolvedor Backend (Java + Spring Boot)
+em domínios críticos de fintech e healthtech, com Clean Architecture, DDD e
+SOLID. Co-fundador técnico do Mind Safe (SaaS em produção há 3+ anos) e
+atualmente no time de engenharia da SolarZ. Front-end é skill secundária.
+Transformo ideia em produto e produto em negócio.
 
 ## O que produzo
 
