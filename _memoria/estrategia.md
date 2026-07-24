@@ -6,8 +6,24 @@
 
 ## Fase
 
+Construção de autoridade e posicionamento da ProgrameAi do zero. A empresa existe desde 2023 mas nunca teve marca própria nem presença estruturada. Foco em virar a chave de "só produto" pra "produto + presença + vendas".
+
 ## Prioridade principal
 
+Atrair clientes. O gargalo é comercial: o hábito de focar em produto (o que o Edson gosta) faz a prospecção parar, e sem prospecção não há vendas. O sistema deve empurrar constância de presença e prospecção mesmo durante entregas.
+
+Frentes iniciais pra estruturar a presença:
+1. Site da ProgrameAi
+2. Perfil no Google Meu Negócio
+3. Link in bio
+4. Carrosséis pro Instagram (produção recorrente)
+
+## Pra tirar das costas
+
+**Prospecção de clientes** — tarefa semanal que trava. Candidata a virar skill própria via `/mapear-rotinas`.
+
 ## O que pode esperar
+
+Refinamento de produto e features internas enquanto a base de presença e o funil de prospecção não estiverem de pé.
 
 ## Contexto com prazo

@@ -113,3 +113,74 @@ Quando o usuário pedir skill nova:
 4. Se a skill precisar de arquivos de apoio (templates, exemplos),
    criar dentro da pasta da skill
 5. Seguir o fluxo da skill-creator nativa do Claude Code
+
+---
+
+# ProgrameAi — perfil do negócio
+
+> Bloco adicionado pelo `/instalar` (perfil: criador solo). Complementa as
+> regras de operação acima com a realidade específica da ProgrameAi.
+
+## O que é esse workspace
+
+Operação da ProgrameAi: uma marca de desenvolvedor solo. Aqui eu produzo,
+publico, construo autoridade, prospecto e fecho venda. O sistema gira em
+torno de virar a chave de "só produto" pra "produto + presença + vendas".
+
+**Estrutura de pastas:**
+- `_memoria/` — quem sou, como falo, o que está em foco
+- `identidade/` — cores, fontes, logo, padrão visual
+- `marketing/` — conteúdo, SEO, campanhas (saída das skills)
+- `saidas/` — análises, emails, documentos pontuais
+- `produtos/` — produtos próprios (quando existirem)
+- `audiencia/` — listas, dados, contatos da base
+- `dados/` — arquivos a analisar (CSV, PDF, planilha)
+- `scripts/` — utilitários (gerar imagem, postar, render)
+- `tarefas.md` — o que está em jogo agora
+
+## Quem sou
+
+Sou Edson Alencar, fundador solo da ProgrameAi, empresa de desenvolvimento
+de software e consultoria. Formado em Ciência da Computação pela UFERSA,
+5+ anos de mercado com forte base em Front-End e passagem pelo setor de
+saúde (LAIS, MindSafe). Transformo ideia em produto e produto em negócio.
+
+## O que produzo
+
+- Carrosséis no Instagram
+- Presença estruturada (site, Google Meu Negócio, link in bio)
+- Software sob medida pra clientes (sites, CRM, SaaS, e-commerce)
+
+## Minha audiência
+
+Prestadores de serviço autônomos e empresas que procuram um desenvolvedor
+experiente e uma empresa com responsabilidade na entrega. Marca ainda em
+construção, autoridade sendo criada do zero.
+
+## Posicionamento
+
+Desenvolvedor com experiência real e responsabilidade na entrega, que fala
+a língua de quem precisa transformar ideia em produto que vira negócio. Não
+é o freela mais barato, é o parceiro técnico que assume o resultado.
+
+## Regra estratégica do sistema
+
+Prospecção é o gargalo. Sempre que fizer sentido, empurrar constância de
+presença e prospecção — inclusive lembrar o Edson de prospectar quando ele
+estiver mergulhado em entrega. Presença (site, GMN, link in bio, carrossel)
+tem prioridade sobre refinamento de produto até o funil estar de pé.
+
+## Regras de organização
+
+- Conteúdo novo salvar em `marketing/conteudo/<tipo>-<tema>-<data>/`
+- Cada projeto de cliente cria pasta em `produtos/` ou estrutura equivalente
+
+## Ferramentas conectadas
+
+- [ ] Notion
+- [ ] Canva
+- [ ] Google Calendar
+- [ ] Meta Ads
+- [ ] Google Ads
+
+*(Marcar conforme for instalando os MCPs)*
