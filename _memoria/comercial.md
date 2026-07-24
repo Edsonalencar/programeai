@@ -3,22 +3,30 @@
 > Modelo comercial do negócio. As skills de proposta, precificação e carrossel
 > leem esse arquivo pra manter oferta, posicionamento e discurso alinhados.
 > Definido com base em: dedicação em transição (SolarZ hoje, ProgrameAi virando
-> principal), receita mista (projeto + recorrência), foco em cliente autônomo/micro.
+> principal), receita mista (projeto + recorrência).
+
+## Nicho
+
+**Clínicas de medicina estética e harmonização** (médicos que fazem botox,
+preenchimento, harmonização facial e glútea, dermatologia estética). Ver a
+justificativa completa em [`estrategia.md`](estrategia.md). Oferta detalhada e
+precificada em [`oferta-clinica-estetica.md`](oferta-clinica-estetica.md).
 
 ## Decisão de rota
 
-O superpoder do fundador é engenharia backend de sistema crítico, mas o cliente
-autônomo/micro não paga por arquitetura, paga por dor resolvida. A ponte é o que
-o Edson já faz de melhor (Mind Safe, FinCat): automação e sistemas pequenos que
-resolvem operacional real (agendamento, WhatsApp com IA, CRM simples, cobrança).
-O diferencial não é dito, é entregue: enquanto o freela sumido entrega algo
-frágil, a ProgrameAi entrega algo que não quebra e não abandona o cliente.
+O superpoder do fundador é engenharia backend com forte experiência em healthtech
+(agendamento e prontuário no Mind Safe, LGPD com dado sensível de saúde). A clínica
+de estética médica precisa exatamente disso: agendamento, ficha de anamnese/evolução,
+termo de consentimento, galeria antes/depois segura, tudo em conformidade com CFM e
+LGPD. O diferencial não é dito, é entregue: enquanto o freela sumido entrega algo
+frágil e o web designer pode causar multa no conselho, a ProgrameAi entrega presença
+e sistema que funcionam, protegem o dado do paciente e não abandonam a médica.
 
 ## Posicionamento
 
-A ProgrameAi resolve o operacional de quem trabalha sozinho ou tem um negócio
-pequeno, com site, sistema e automação que funcionam de verdade e não somem
-depois de entregues. Não é o mais barato, é o que fica.
+A ProgrameAi cuida da presença digital e do sistema da clínica de estética médica,
+com tecnologia séria que protege o dado do paciente, respeita as regras do CFM e não
+some depois de entregue. Não é o mais barato, é o que a médica confia a reputação dela.
 
 ## Escada de valor
 
