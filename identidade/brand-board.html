@@ -1,0 +1,394 @@
+<style>
+  :root {
+    --ground: #ffffff;
+    --text: #0B1220;
+    --card: #F1F4F3;
+    --line: #DCE4E2;
+    --muted: #566B68;
+    --accent: #0E7C7B;
+    --accent-bright: #14B8A6;
+    --alt: #2563EB;
+    --on-accent: #ffffff;
+    --shadow: 0 1px 2px rgba(11,18,32,.05), 0 12px 32px -12px rgba(11,18,32,.12);
+
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, "Cascadia Code", "Roboto Mono", Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #0A0F14;
+      --text: #E8EEEC;
+      --card: #121B21;
+      --line: #1F2C31;
+      --muted: #8FA09D;
+      --accent: #2DD4BF;
+      --accent-bright: #5EEAD4;
+      --alt: #6AA0FF;
+      --on-accent: #06231F;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 18px 40px -16px rgba(0,0,0,.6);
+    }
+  }
+  :root[data-theme="light"] {
+    --ground: #ffffff; --text: #0B1220; --card: #F1F4F3; --line: #DCE4E2;
+    --muted: #566B68; --accent: #0E7C7B; --accent-bright: #14B8A6; --alt: #2563EB;
+    --on-accent: #ffffff; --shadow: 0 1px 2px rgba(11,18,32,.05), 0 12px 32px -12px rgba(11,18,32,.12);
+  }
+  :root[data-theme="dark"] {
+    --ground: #0A0F14; --text: #E8EEEC; --card: #121B21; --line: #1F2C31;
+    --muted: #8FA09D; --accent: #2DD4BF; --accent-bright: #5EEAD4; --alt: #6AA0FF;
+    --on-accent: #06231F; --shadow: 0 1px 2px rgba(0,0,0,.4), 0 18px 40px -16px rgba(0,0,0,.6);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 0 0 14px;
+  }
+  .eyebrow b { color: var(--accent); font-weight: 600; }
+
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  section:first-of-type { border-top: none; }
+
+  h2 {
+    font-size: clamp(1.4rem, 3vw, 1.9rem);
+    font-weight: 800;
+    letter-spacing: -.02em;
+    margin: 0 0 6px;
+    text-wrap: balance;
+  }
+  .lead { color: var(--muted); max-width: 62ch; margin: 0 0 34px; }
+
+  /* wordmark */
+  .wm { font-weight: 800; letter-spacing: -.03em; }
+  .wm .ai { color: var(--accent); }
+
+  /* hero */
+  .hero { padding: 68px 0 60px; }
+  .hero .wm-big {
+    font-size: clamp(2.9rem, 9vw, 5.6rem);
+    line-height: .95;
+    margin: 8px 0 26px;
+  }
+  .hero .tag {
+    font-size: clamp(1.15rem, 2.4vw, 1.5rem);
+    font-weight: 600;
+    letter-spacing: -.01em;
+    max-width: 22ch;
+    margin: 0 0 20px;
+  }
+  .hero .pos { color: var(--muted); max-width: 60ch; font-size: 1.02rem; }
+
+  /* pillars */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 22px;
+  }
+  .card .k {
+    font-family: var(--font-mono);
+    font-size: .7rem; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--accent); margin: 0 0 12px;
+  }
+  .card h3 { margin: 0 0 8px; font-size: 1.12rem; font-weight: 700; letter-spacing: -.01em; }
+  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+  /* palette */
+  .swatches { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+  .sw { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--card); }
+  .sw .chip { height: 92px; }
+  .sw .meta { padding: 12px; }
+  .sw .name { font-weight: 700; font-size: .9rem; }
+  .sw .hex { font-family: var(--font-mono); font-size: .78rem; color: var(--muted); margin-top: 2px; }
+  .sw .role { font-size: .76rem; color: var(--muted); margin-top: 6px; }
+  .sw .flag {
+    display: inline-block; font-family: var(--font-mono); font-size: .62rem;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--alt);
+    border: 1px solid var(--alt); border-radius: 999px; padding: 1px 7px; margin-top: 8px;
+  }
+
+  /* typography specimen */
+  .type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .spec { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 24px; }
+  .spec .aa { font-size: 4.4rem; line-height: 1; letter-spacing: -.03em; margin-bottom: 14px; }
+  .spec.mono .aa { font-family: var(--font-mono); font-weight: 600; letter-spacing: -.02em; }
+  .spec .aa b { font-weight: 800; }
+  .spec .label { font-family: var(--font-mono); font-size: .72rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+  .spec .desc { color: var(--muted); font-size: .9rem; margin: 6px 0 0; }
+  .spec .sample { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); font-size: .95rem; }
+  .spec.mono .sample { font-family: var(--font-mono); font-size: .85rem; color: var(--muted); }
+
+  /* voice */
+  .voice { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .voice ul { margin: 0; padding: 0; list-style: none; }
+  .voice li { padding: 9px 0; border-bottom: 1px solid var(--line); font-size: .95rem; display: flex; gap: 10px; }
+  .voice li:last-child { border-bottom: none; }
+  .voice .mark { font-family: var(--font-mono); font-weight: 700; }
+  .voice .yes .mark { color: var(--accent); }
+  .voice .no .mark { color: #C2410C; }
+  :root[data-theme="dark"] .voice .no .mark { color: #FB923C; }
+  @media (prefers-color-scheme: dark) { .voice .no .mark { color: #FB923C; } }
+
+  /* applications */
+  .apps { display: flex; flex-direction: column; gap: 22px; }
+  .app-row { display: grid; grid-template-columns: 300px 1fr; gap: 22px; align-items: start; }
+
+  .browser { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); background: var(--ground); }
+  .browser .bar { display: flex; align-items: center; gap: 8px; padding: 11px 14px; background: var(--card); border-bottom: 1px solid var(--line); }
+  .browser .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+  .browser .url { margin-left: 8px; flex: 1; font-family: var(--font-mono); font-size: .74rem; color: var(--muted); background: var(--ground); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; }
+  .browser .site { padding: 40px 34px 44px; }
+  .browser .site .kick { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); }
+  .browser .site h1 { font-size: clamp(1.6rem, 3.4vw, 2.5rem); font-weight: 800; letter-spacing: -.025em; margin: 12px 0 14px; max-width: 16ch; text-wrap: balance; }
+  .browser .site p { color: var(--muted); max-width: 46ch; margin: 0 0 22px; }
+  .btn { display: inline-block; font-weight: 600; font-size: .92rem; border-radius: 10px; padding: 11px 18px; text-decoration: none; }
+  .btn-primary { background: var(--accent); color: var(--on-accent); }
+  .btn-ghost { border: 1px solid var(--line); color: var(--text); margin-left: 8px; }
+
+  /* phone */
+  .phone { width: 300px; border: 1px solid var(--line); border-radius: 30px; padding: 16px; background: var(--ground); box-shadow: var(--shadow); }
+  .ig-top { display: flex; align-items: center; gap: 16px; }
+  .avatar { width: 66px; height: 66px; border-radius: 50%; background: var(--card); border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.5rem; letter-spacing: -.03em; flex: none; }
+  .avatar .ai { color: var(--accent); }
+  .ig-stats { display: flex; gap: 18px; font-size: .82rem; }
+  .ig-stats b { display: block; font-size: .98rem; }
+  .ig-stats span { color: var(--muted); }
+  .ig-name { font-weight: 700; margin: 14px 0 2px; }
+  .ig-handle { font-family: var(--font-mono); font-size: .78rem; color: var(--muted); }
+  .ig-bio { font-size: .86rem; margin: 10px 0 4px; line-height: 1.5; }
+  .ig-bio .accent { color: var(--accent); }
+  .ig-link { font-family: var(--font-mono); font-size: .78rem; color: var(--accent); }
+  .biolink { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 9px; }
+  .biolink a { text-align: center; border: 1px solid var(--line); border-radius: 10px; padding: 11px; font-size: .86rem; font-weight: 600; text-decoration: none; color: var(--text); background: var(--card); }
+  .biolink a.solid { background: var(--accent); color: var(--on-accent); border-color: var(--accent); }
+
+  /* carousel slide */
+  .slide { aspect-ratio: 4 / 5; background: var(--text); color: var(--ground); border-radius: 16px; padding: 30px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow); }
+  .slide .kick { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .14em; text-transform: uppercase; opacity: .7; }
+  .slide .big { font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.12; }
+  .slide .big em { color: var(--accent-bright); font-style: normal; }
+  .slide .foot { font-weight: 800; letter-spacing: -.02em; font-size: 1.05rem; }
+  .slide .foot .ai { color: var(--accent-bright); }
+
+  .caption { font-family: var(--font-mono); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 10px 2px 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 40px 0 64px; color: var(--muted); font-size: .9rem; }
+  footer .note { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-bottom: 20px; }
+  footer .note b { color: var(--text); }
+  footer code { font-family: var(--font-mono); font-size: .82rem; color: var(--accent); }
+
+  .reveal { opacity: 0; transform: translateY(10px); animation: rise .6s cubic-bezier(.2,.7,.3,1) forwards; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .reveal { animation: none; opacity: 1; transform: none; } }
+
+  @media (max-width: 760px) {
+    .grid-3, .type-grid, .voice, .swatches { grid-template-columns: 1fr; }
+    .swatches { grid-template-columns: repeat(2, 1fr); }
+    .app-row { grid-template-columns: 1fr; }
+    .phone { width: 100%; max-width: 320px; margin: 0 auto; }
+  }
+</style>
+
+<div class="wrap hero reveal">
+  <p class="eyebrow">ProgrameAi <b>//</b> Brand board v1</p>
+  <div class="wm wm-big">Programe<span class="ai">Ai</span></div>
+  <p class="tag">Onde ideias viram produtos e produtos viram negócios.</p>
+  <p class="pos">Software sério para quem precisa entregar sem montar um time interno. Engenharia de verdade, que funciona, protege o negócio e não some depois.</p>
+</div>
+
+<section class="reveal">
+  <div class="wrap">
+    <p class="eyebrow">Pilares</p>
+    <h2>Três coisas que sustentam a marca</h2>
+    <p class="lead">Todo texto, visual e proposta precisa provar pelo menos um destes.</p>
+    <div class="grid-3">
+      <div class="card">
+        <p class="k">01 · Engenharia</p>
+        <h3>Engenharia séria</h3>
+        <p>Arquitetura sólida e código que aguenta. Anos de fintech e healthtech, não improviso de fim de semana.</p>
+      </div>
+      <div class="card">
+        <p class="k">02 · Confiança</p>
+        <h3>Responsabilidade</h3>
+        <p>Não some depois de entregar. Manutenção, suporte e evolução contínua. O cliente nunca fica na mão.</p>
+      </div>
+      <div class="card">
+        <p class="k">03 · Resultado</p>
+        <h3>Transformação</h3>
+        <p>Não é só uma tela bonita. É ideia que vira produto e produto que vira faturamento.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="wrap">
+    <p class="eyebrow">Paleta</p>
+    <h2>Sóbria por princípio</h2>
+    <p class="lead">Preto, branco e muito respiro, com um teal profundo que transmite confiança, tecnologia e cuidado. Nada de neon.</p>
+    <div class="swatches">
+      <div class="sw">
+        <div class="chip" style="background:#0B1220"></div>
+        <div class="meta"><div class="name">Tinta</div><div class="hex">#0B1220</div><div class="role">Texto e fundos escuros</div></div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#ffffff;border-bottom:1px solid var(--line)"></div>
+        <div class="meta"><div class="name">Papel</div><div class="hex">#FFFFFF</div><div class="role">Fundo principal</div></div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#F1F4F3"></div>
+        <div class="meta"><div class="name">Névoa</div><div class="hex">#F1F4F3</div><div class="role">Cards e blocos</div></div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#0E7C7B"></div>
+        <div class="meta"><div class="name">Teal</div><div class="hex">#0E7C7B</div><div class="role">Acento e CTA</div></div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#2563EB"></div>
+        <div class="meta"><div class="name">Azul</div><div class="hex">#2563EB</div><div class="role">Acento alternativo</div><span class="flag">Opção</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="wrap">
+    <p class="eyebrow">Tipografia</p>
+    <h2>Presença + assinatura de engenharia</h2>
+    <p class="lead">Uma sans forte carrega o peso e a confiança. A monospace entra como assinatura, o toque de quem escreve código de verdade.</p>
+    <div class="type-grid">
+      <div class="spec">
+        <div class="aa"><b>Aa</b></div>
+        <div class="label">Display · Sans, peso 800</div>
+        <p class="desc">Títulos, wordmark e chamadas. Direta, moderna, sem enfeite.</p>
+        <div class="sample">Onde ideias viram produtos e produtos viram negócios.</div>
+      </div>
+      <div class="spec mono">
+        <div class="aa">Aa</div>
+        <div class="label">Mono · Assinatura</div>
+        <p class="desc">Rótulos, detalhes e o toque técnico da marca.</p>
+        <div class="sample">// engenharia que funciona, protege e não some</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="wrap">
+    <p class="eyebrow">Voz</p>
+    <h2>Como a marca fala</h2>
+    <p class="lead">Confiante e direta, com substância. Autoridade técnica sem arrogância.</p>
+    <div class="voice">
+      <div class="card">
+        <p class="k">Soa como</p>
+        <ul class="yes">
+          <li><span class="mark">+</span> Clara e direta, sem enrolação</li>
+          <li><span class="mark">+</span> Ancorada em fato e experiência</li>
+          <li><span class="mark">+</span> Curta no social, articulada na proposta</li>
+          <li><span class="mark">+</span> Gramática impecável</li>
+        </ul>
+      </div>
+      <div class="card">
+        <p class="k">Nunca</p>
+        <ul class="no">
+          <li><span class="mark">&times;</span> Travessão nos textos</li>
+          <li><span class="mark">&times;</span> Promessa de resultado fácil</li>
+          <li><span class="mark">&times;</span> Papo de guru e jargão vazio</li>
+          <li><span class="mark">&times;</span> Emoji competindo por atenção</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="wrap">
+    <p class="eyebrow">Aplicação</p>
+    <h2>A marca montada</h2>
+    <p class="lead">O sistema aplicado nos quatro canais do momento: site, Instagram, link in bio e carrossel.</p>
+    <div class="apps">
+      <div>
+        <div class="browser">
+          <div class="bar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="url">programeai.com.br</span>
+          </div>
+          <div class="site">
+            <span class="kick">Desenvolvimento de software</span>
+            <h1>Onde ideias viram produtos e produtos viram negócios.</h1>
+            <p>Sistemas, sites e automações com engenharia de verdade. Feitos para funcionar, proteger o seu negócio e não te deixar na mão.</p>
+            <a class="btn btn-primary" href="#">Agendar uma conversa</a>
+            <a class="btn btn-ghost" href="#">Ver o trabalho</a>
+          </div>
+        </div>
+        <p class="caption">Site · hero</p>
+      </div>
+
+      <div class="app-row">
+        <div>
+          <div class="phone">
+            <div class="ig-top">
+              <div class="avatar">P<span class="ai">a</span></div>
+              <div class="ig-stats">
+                <div><b>128</b><span>posts</span></div>
+                <div><b>2.4k</b><span>seguidores</span></div>
+                <div><b>310</b><span>seguindo</span></div>
+              </div>
+            </div>
+            <div class="ig-name">ProgrameAi</div>
+            <div class="ig-handle">@programeai</div>
+            <p class="ig-bio">
+              Software sério pra quem leva o negócio a sério.<br>
+              <span class="accent">Ideias viram produtos. Produtos viram negócios.</span><br>
+              Sistemas, sites e automação.
+            </p>
+            <div class="ig-link">programeai.com.br</div>
+            <div class="biolink">
+              <a class="solid" href="#">Agendar uma conversa</a>
+              <a href="#">Ver projetos</a>
+              <a href="#">Sistema pra clínicas</a>
+              <a href="#">Instagram</a>
+            </div>
+          </div>
+          <p class="caption">Instagram · perfil e link in bio</p>
+        </div>
+
+        <div>
+          <div class="slide">
+            <span class="kick">ProgrameAi · dica</span>
+            <div class="big">O site mais bonito do mundo não vale nada se ele <em>cair</em> na primeira visita.</div>
+            <div class="foot">Programe<span class="ai">Ai</span></div>
+          </div>
+          <p class="caption">Instagram · slide de carrossel (4:5)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="note">
+      <b>Decisão pendente:</b> o acento está no <b>teal #0E7C7B</b>. Se quiser comparar, o <b>azul #2563EB</b> está na paleta como alternativa. Me diz qual fica e eu travo no design-guide.
+    </div>
+    <div class="note">
+      <b>Sobre a tipografia:</b> usei sans do sistema + monospace de propósito. A monospace dá o ar de engenharia (a tua cara) e o conjunto renderiza igual em qualquer tela, sem depender de fonte externa. Se preferir uma fonte de marca dedicada depois, dá pra evoluir.
+    </div>
+    Fundação em <code>identidade/fundacao-de-marca.md</code> · sistema visual em <code>identidade/design-guide.md</code>
+  </div>
+</footer>

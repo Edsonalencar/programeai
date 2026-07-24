@@ -23,4 +23,15 @@ O fio comum: autoridade técnica sem arrogância, clareza acima de floreio.
 
 Escrita de quem entende do assunto e não precisa provar por gritaria. Direto ao ponto, gramaticalmente correto, com energia quando o formato pede (social) e sobriedade quando o formato pede (proposta/email). Prefere frase que informa a frase que só empolga.
 
+## Regra de mensagem: resultado primeiro, engenharia como prova
+
+Vale pra todo texto de marketing (carrossel, copy de site, bio, proposta, anúncio).
+
+- **Liderar sempre pelo resultado**, na linguagem do cliente. O cliente não compra arquitetura nem "site que não cai", compra a dor resolvida: mais cliente, menos falta, mais faturamento, imagem premium, reputação protegida, tempo de volta.
+- **A engenharia séria é o motivo, não a manchete.** Entra nos bastidores como razão pra acreditar (a prova de por que confiar), nunca como o argumento principal.
+- Regra prática: vender o furo, não a furadeira. Specs e tecnologia só aparecem depois que o resultado já foi dito, e só se reforçarem a confiança.
+- Confiabilidade e segurança de dados podem entrar, mas **reformuladas como resultado emocional** (tranquilidade, reputação protegida), não como características técnicas.
+
+Para o nicho de estética médica, "resultado" significa: mais agendamento, menos no-show, autoridade e imagem à altura do trabalho, dado de paciente seguro e conformidade com o CFM.
+
 ## Preferências adicionais

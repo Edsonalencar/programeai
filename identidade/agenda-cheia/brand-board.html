@@ -1,0 +1,288 @@
+<style>
+  /* Identidade assumidamente escura (preto + champagne). Luxo atemporal.
+     Committed dark: a marca vive nesse mundo escuro, então o board não alterna tema. */
+  :root {
+    --espresso: #14110F;
+    --carvao: #1E1A16;
+    --card: #1C1815;
+    --gold: #C9A96A;
+    --gold-soft: #E2CB98;
+    --cream: #F7F3EC;
+    --text: #ECE5D9;
+    --muted: #9A9082;
+    --line: #332E27;
+    --line-gold: rgba(201,169,106,.28);
+    --wa: #25936A;
+    --shadow: 0 1px 2px rgba(0,0,0,.5), 0 22px 50px -20px rgba(0,0,0,.75);
+
+    --serif: "Didot", "Bodoni MT", "Hoefler Text", "Big Caslon", Garamond, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--espresso); color: var(--text);
+    font-family: var(--sans); line-height: 1.6; -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  .eyebrow {
+    font-family: var(--sans); font-size: .7rem; letter-spacing: .24em;
+    text-transform: uppercase; color: var(--gold); margin: 0 0 16px; font-weight: 600;
+  }
+  .eyebrow b { color: var(--muted); font-weight: 600; }
+
+  section { padding: 60px 0; border-top: 1px solid var(--line); }
+
+  h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 3.6vw, 2.5rem); letter-spacing: .005em; margin: 0 0 8px; text-wrap: balance; color: var(--cream); }
+  .lead { color: var(--muted); max-width: 60ch; margin: 0 0 34px; font-size: 1.02rem; }
+
+  /* wordmark */
+  .wm { font-family: var(--serif); font-weight: 400; letter-spacing: .01em; color: var(--cream); }
+  .wm .c { color: var(--gold); font-style: italic; }
+  .by { font-family: var(--sans); font-size: .74rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .by b { color: var(--gold); font-weight: 600; }
+
+  /* hero */
+  .hero { padding: 80px 0 64px; }
+  .hero .wm-big { font-size: clamp(3rem, 10vw, 6.2rem); line-height: 1; margin: 12px 0 10px; }
+  .hero .by { margin-bottom: 28px; display: block; }
+  .hero .tag { font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 3vw, 2rem); color: var(--cream); max-width: 24ch; margin: 0 0 20px; line-height: 1.3; }
+  .hero .pos { color: var(--muted); max-width: 56ch; font-size: 1.05rem; }
+  .rule { width: 60px; height: 1px; background: var(--gold); margin: 4px 0 24px; border: none; }
+
+  /* promise cards */
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 28px 24px; }
+  .card .n { font-family: var(--serif); font-size: 2rem; color: var(--gold); line-height: 1; }
+  .card h3 { font-family: var(--serif); font-weight: 400; margin: 16px 0 8px; font-size: 1.35rem; color: var(--cream); }
+  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+
+  /* palette */
+  .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .sw { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--card); }
+  .sw .chip { height: 100px; }
+  .sw .meta { padding: 13px 14px; }
+  .sw .name { font-weight: 600; font-size: .9rem; color: var(--cream); }
+  .sw .hex { font-family: var(--sans); font-size: .78rem; color: var(--muted); margin-top: 2px; letter-spacing: .02em; }
+  .sw .role { font-size: .76rem; color: var(--muted); margin-top: 7px; }
+
+  /* typography */
+  .type-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .spec { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 28px; }
+  .spec .aa { font-size: 4.8rem; line-height: 1; margin-bottom: 14px; color: var(--cream); }
+  .spec.serif .aa { font-family: var(--serif); font-weight: 400; color: var(--gold); }
+  .spec .label { font-family: var(--sans); font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  .spec .desc { color: var(--muted); font-size: .9rem; margin: 6px 0 0; }
+  .spec .sample { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--line); color: var(--text); }
+  .spec.serif .sample { font-family: var(--serif); font-size: 1.4rem; font-style: italic; color: var(--cream); }
+  .spec .sample.sans { font-size: .95rem; color: var(--muted); }
+
+  /* applications */
+  .apps { display: flex; flex-direction: column; gap: 22px; }
+  .app-row { display: grid; grid-template-columns: 300px 1fr; gap: 22px; align-items: start; }
+
+  /* dark site */
+  .browser { border: 1px solid var(--line); border-radius: 14px; overflow: hidden; box-shadow: var(--shadow); background: var(--espresso); }
+  .browser .bar { display: flex; align-items: center; gap: 8px; padding: 11px 14px; background: var(--carvao); border-bottom: 1px solid var(--line); }
+  .browser .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+  .browser .url { margin-left: 8px; flex: 1; font-family: var(--sans); font-size: .74rem; color: var(--muted); background: var(--espresso); border: 1px solid var(--line); border-radius: 8px; padding: 4px 10px; }
+  .browser .site { padding: 52px 40px 54px; }
+  .browser .site .kick { font-family: var(--sans); font-size: .68rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  .browser .site h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.9rem, 4vw, 3.1rem); letter-spacing: .005em; margin: 18px 0 16px; max-width: 15ch; text-wrap: balance; line-height: 1.14; color: var(--cream); }
+  .browser .site h1 em { color: var(--gold); font-style: italic; }
+  .browser .site p { color: var(--muted); max-width: 46ch; margin: 0 0 28px; }
+  .btn { display: inline-block; font-family: var(--sans); font-weight: 600; font-size: .92rem; border-radius: 10px; padding: 12px 24px; text-decoration: none; }
+  .btn-primary { background: var(--gold); color: #23190A; }
+  .site .by { margin-top: 28px; display: block; }
+
+  /* IG post (dark) */
+  .post { aspect-ratio: 4 / 5; background: var(--carvao); color: var(--cream); border: 1px solid var(--line-gold); border-radius: 16px; padding: 34px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: var(--shadow); overflow: hidden; }
+  .post .kick { font-family: var(--sans); font-size: .66rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); font-weight: 600; }
+  .post .big { font-family: var(--serif); font-weight: 400; font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.2; }
+  .post .big em { font-style: italic; color: var(--gold); }
+  .post .foot { font-family: var(--serif); font-size: 1.2rem; color: var(--cream); }
+  .post .foot .by2 { font-family: var(--sans); font-size: .62rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); display: block; margin-top: 3px; }
+
+  /* whatsapp phone (light application) */
+  .phone { border: 1px solid var(--line); border-radius: 28px; padding: 14px; background: var(--cream); box-shadow: var(--shadow); color: #2A241C; }
+  .wa-head { display: flex; align-items: center; gap: 10px; padding: 6px 4px 12px; border-bottom: 1px solid #E4DCCB; }
+  .wa-av { width: 38px; height: 38px; border-radius: 50%; background: #23190A; display: flex; align-items: center; justify-content: center; font-family: var(--serif); color: var(--gold); font-size: 1.1rem; }
+  .wa-name { font-weight: 600; font-size: .9rem; color: #2A241C; }
+  .wa-status { font-size: .72rem; color: var(--wa); display: flex; align-items: center; gap: 5px; }
+  .wa-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--wa); display: inline-block; }
+  .wa-body { padding: 14px 4px 6px; display: flex; flex-direction: column; gap: 10px; }
+  .bubble { background: #FFFFFF; border: 1px solid #EAE1D0; border-radius: 12px; padding: 11px 13px; font-size: .84rem; line-height: 1.5; max-width: 92%; color: #2A241C; }
+  .bubble.me { background: #DCF6E4; border-color: #C4ECD0; align-self: flex-end; color: #123B24; }
+  .qk { display: flex; gap: 8px; margin-top: 4px; }
+  .qk span { font-size: .78rem; font-weight: 600; color: var(--wa); border: 1px solid var(--wa); border-radius: 999px; padding: 5px 14px; }
+
+  .caption { font-family: var(--sans); font-size: .7rem; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin: 10px 2px 0; }
+
+  footer { border-top: 1px solid var(--line); padding: 42px 0 68px; color: var(--muted); font-size: .9rem; }
+  footer .note { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
+  footer .note b { color: var(--cream); }
+
+  .reveal { opacity: 0; transform: translateY(10px); animation: rise .7s cubic-bezier(.2,.7,.3,1) forwards; }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) { .reveal { animation: none; opacity: 1; transform: none; } }
+
+  @media (max-width: 760px) {
+    .grid-3, .type-grid { grid-template-columns: 1fr; }
+    .swatches { grid-template-columns: repeat(2, 1fr); }
+    .app-row { grid-template-columns: 1fr; }
+    .phone { max-width: 340px; margin: 0 auto; }
+  }
+</style>
+
+<div class="wrap hero reveal">
+  <p class="eyebrow">Sub-marca <b>// Brand board v2</b></p>
+  <div class="wm wm-big">Agenda <span class="c">Cheia</span></div>
+  <span class="by">por <b>ProgrameAi</b></span>
+  <hr class="rule">
+  <p class="tag">A agenda da sua clínica cheia, sem você correr atrás.</p>
+  <p class="pos">Presença digital e sistema de agendamento que trazem mais paciente e acabam com a cadeira vazia. Feito pra clínicas de estética que querem crescer sem virar recepcionista.</p>
+</div>
+
+<section class="reveal">
+  <div class="wrap">
+    <p class="eyebrow">A promessa</p>
+    <h2>Três coisas que a médica sente na pele</h2>
+    <p class="lead">Tudo em linguagem de resultado. A tecnologia fica nos bastidores.</p>
+    <div class="grid-3">
+      <div class="card">
+        <div class="n">+</div>
+        <h3>Mais paciente</h3>
+        <p>Um perfil e um site à altura do seu trabalho, que fazem o paciente confiar antes da primeira consulta.</p>
+      </div>
+      <div class="card">
+        <div class="n">&minus;</div>
+        <h3>Menos falta</h3>
+        <p>Agendamento online e lembrete no WhatsApp que reduzem a cadeira vazia e o dinheiro que some com o no-show.</p>
+      </div>
+      <div class="card">
+        <div class="n">&times;</div>
+        <h3>Menos correria</h3>
+        <p>A agenda se organiza sozinha. Você cuida do paciente, não do caderninho e das mensagens.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="wrap">
+    <p class="eyebrow">Paleta</p>
+    <h2>Preto e champagne, luxo atemporal</h2>
+    <p class="lead">O escuro como base e o dourado champagne como única assinatura. É o mesmo código visual de embalagem de perfume e cosmético de alto padrão. Premium pela sobriedade e pelo brilho contido.</p>
+    <div class="swatches">
+      <div class="sw">
+        <div class="chip" style="background:#14110F"></div>
+        <div class="meta"><div class="name">Preto-espresso</div><div class="hex">#14110F</div><div class="role">Fundo principal</div></div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#1E1A16"></div>
+        <div class="meta"><div class="name">Carvão</div><div class="hex">#1E1A16</div><div class="role">Cards e blocos</div></div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#C9A96A"></div>
+        <div class="meta"><div class="name">Champagne</div><div class="hex">#C9A96A</div><div class="role">Acento e CTA</div></div>
+      </div>
+      <div class="sw">
+        <div class="chip" style="background:#F7F3EC;border:1px solid #E4DCCB"></div>
+        <div class="meta"><div class="name">Branco quente</div><div class="hex">#F7F3EC</div><div class="role">Base clara e texto</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="wrap">
+    <p class="eyebrow">Tipografia</p>
+    <h2>Serifado editorial de beleza</h2>
+    <p class="lead">Um serifado de alto contraste, cara de revista, carrega os títulos. Uma sans limpa cuida do texto e dos botões. É o oposto do visual técnico da ProgrameAi, e é isso mesmo.</p>
+    <div class="type-grid">
+      <div class="spec serif">
+        <div class="aa">Aa</div>
+        <div class="label">Serifado · títulos e wordmark</div>
+        <p class="desc">Elegante, aspiracional, feminino sem ser óbvio.</p>
+        <div class="sample">Sua agenda cheia, sem correr atrás.</div>
+      </div>
+      <div class="spec">
+        <div class="aa">Aa</div>
+        <div class="label">Sans · texto e botões</div>
+        <p class="desc">Limpa e legível, pra tudo que precisa de clareza.</p>
+        <div class="sample sans">Agendamento online, lembrete no WhatsApp e menos faltas na sua clínica.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="reveal">
+  <div class="wrap">
+    <p class="eyebrow">Aplicação</p>
+    <h2>A marca montada</h2>
+    <p class="lead">A landing page no escuro dramático, um post e o lembrete que segura a agenda. Repara como a marca funciona no escuro e no claro.</p>
+    <div class="apps">
+      <div>
+        <div class="browser">
+          <div class="bar">
+            <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+            <span class="url">programeai.com.br/agenda-cheia</span>
+          </div>
+          <div class="site">
+            <span class="kick">Para clínicas de estética</span>
+            <h1>Sua agenda <em>cheia</em>, sem você correr atrás.</h1>
+            <p>Site, agendamento online e lembrete no WhatsApp que trazem mais paciente e acabam com a cadeira vazia. Você cuida do rosto dos seus pacientes, a gente cuida da sua agenda.</p>
+            <a class="btn btn-primary" href="#">Quero encher minha agenda</a>
+            <span class="by">por <b>ProgrameAi</b></span>
+          </div>
+        </div>
+        <p class="caption">Landing page · hero (escuro)</p>
+      </div>
+
+      <div class="app-row">
+        <div>
+          <div class="phone">
+            <div class="wa-head">
+              <div class="wa-av">A</div>
+              <div>
+                <div class="wa-name">Clínica Dra. Marina</div>
+                <div class="wa-status"><span class="wa-dot"></span>via WhatsApp</div>
+              </div>
+            </div>
+            <div class="wa-body">
+              <div class="bubble">Oi, Marina! Aqui é da clínica. Passando pra confirmar sua avaliação de harmonização amanhã, às 15h. Posso confirmar?</div>
+              <div class="qk"><span>Confirmar</span><span>Reagendar</span></div>
+              <div class="bubble me">Confirmado! Até amanhã 😊</div>
+            </div>
+          </div>
+          <p class="caption">WhatsApp · lembrete (aplicação clara)</p>
+        </div>
+
+        <div>
+          <div class="post">
+            <span class="kick">Agenda Cheia</span>
+            <div class="big">Cada horário vazio é dinheiro que já era pra estar na <em>sua conta</em>.</div>
+            <div class="foot">Agenda Cheia<span class="by2">por ProgrameAi</span></div>
+          </div>
+          <p class="caption">Instagram · post (4:5)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="note">
+      <b>Identidade escura por escolha:</b> a base do Agenda Cheia é o preto com champagne, o código visual do luxo atemporal. Em contextos claros (como o WhatsApp acima), usa branco quente de fundo, texto escuro e o champagne como acento. O dourado é a constante.
+    </div>
+    <div class="note">
+      <b>Endosso:</b> Agenda Cheia é uma sub-marca da ProgrameAi. A assinatura "por ProgrameAi" aparece discreta, emprestando a credibilidade de engenharia sem roubar a cena.
+    </div>
+    <div class="note">
+      <b>Pendente:</b> o nome "Agenda Cheia" ainda precisa de checagem de disponibilidade (domínio .com.br, @ do Instagram e INPI) antes de virar oficial.
+    </div>
+    Guia visual completo em <b>identidade/agenda-cheia/design-guide.md</b>
+  </div>
+</footer>
