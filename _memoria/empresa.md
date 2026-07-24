@@ -41,6 +41,12 @@
 - **Testes e qualidade:** JUnit, Mockito, Jest, Cypress, OpenAPI
 - **Metodologias:** Scrum, Code Review
 
+## Projetos entregues (clientes)
+
+- **Dorado da Sorte** (julho/2026) — Plataforma web de sorteios: geração em lote de bilhetes com número único garantido por constraint de banco, código antifraude, exportação de PDF pronto pra gráfica, validação pública por QR Code, apuração, prêmio acumulado e aviso ao ganhador por WhatsApp. Painel bilíngue (PT/ES) com permissões granulares. Stack: Next.js 16 + React 19 + TypeScript, PostgreSQL + Prisma, Tailwind v4 + shadcn/ui, Playwright (PDF), Docker + GitHub Actions + Traefik, WAHA. Ciclo: 1 semana da primeira linha à entrega. Entregue e em produção em doradodasorte.com.br, com cessão de código-fonte, 30 dias de operação assistida e 90 dias de garantia. Contratante é pessoa física — publicar só a marca, nunca o nome civil. Material de portfólio pronto em `identidade/projetos/dorado-da-sorte/apresentacao-portfolio.md`.
+  - **Assinatura do case:** ProgrameAi (definido).
+  - **Pendente antes de publicar o case:** autorização por escrito do cliente, já que o contrato não tem cláusula de divulgação. Vale pedir um depoimento de 2 a 3 frases no mesmo email.
+
 ## Contexto adicional
 
 - Empresa existe desde 2023, mas nunca teve foco em construir autoridade e posicionamento próprios.

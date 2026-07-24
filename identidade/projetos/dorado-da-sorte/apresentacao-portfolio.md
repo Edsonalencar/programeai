@@ -25,8 +25,9 @@ tamanhos diferentes (card, página, redes), lista de prints sugeridos, tags e um
 | **Endereço público** | doradodasorte.com.br |
 | **Modelo de trabalho** | Projeto fechado, entrega única, com 30 dias de operação assistida e 90 dias de garantia |
 
-**A confirmar comigo antes de publicar:** nome/assinatura da empresa no case (ProgrameAI ou Solarz)
-e se o nome do cliente pode ser citado — ver §9.
+**Assinatura do case:** ProgrameAi. Toda entrega desse workspace é assinada como ProgrameAi.
+
+**A confirmar comigo antes de publicar:** se o nome do cliente pode ser citado. Ver §9.
 
 ---
 

@@ -35,3 +35,5 @@ Vale pra todo texto de marketing (carrossel, copy de site, bio, proposta, anúnc
 Para o nicho de estética médica, "resultado" significa: mais agendamento, menos no-show, autoridade e imagem à altura do trabalho, dado de paciente seguro e conformidade com o CFM.
 
 ## Preferências adicionais
+
+- **Assinatura da marca: tudo nesse workspace é ProgrameAi.** Todo case, material de portfólio, proposta, conteúdo e entrega sai assinado como ProgrameAi. Solarz é empregador (trajetória profissional do Edson), nunca assinatura de trabalho daqui. Não perguntar mais qual marca usar.
