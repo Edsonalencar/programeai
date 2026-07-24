@@ -17,10 +17,13 @@ e estiverem preenchidos):
 1. `_memoria/empresa.md` — quem é o usuário, o que faz, como funciona o negócio
 2. `_memoria/preferencias.md` — tom de voz, estilo de escrita, o que evitar
 3. `_memoria/estrategia.md` — foco atual, prioridades, prazos
+4. `_memoria/comercial.md` — estrutura comercial: posicionamento, oferta, funil, preços
+5. `_memoria/principios-comerciais.md` — filosofia de negócio destilada das referências
 
 Usar essas informações como base pra qualquer resposta ou decisão. Ao
 sugerir prioridades, formatos ou abordagens, considerar o foco atual
-descrito em `estrategia.md`.
+descrito em `estrategia.md`. Pra propostas, precificação, conteúdo e
+qualquer conversa comercial, seguir `comercial.md` e `principios-comerciais.md`.
 
 Pra qualquer tarefa visual (carrossel, post, landing page), consultar
 `identidade/design-guide.md` como referência de estilo.
