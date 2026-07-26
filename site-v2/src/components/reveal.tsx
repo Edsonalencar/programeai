@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
 import type { ReactNode } from "react";
 
 type Props = {
@@ -14,7 +14,15 @@ type Props = {
 
 /**
  * Entrada suave quando o elemento aparece na viewport. Dispara uma vez só.
- * Com `prefers-reduced-motion` não anima nada: renderiza direto no lugar.
+ *
+ * `prefers-reduced-motion` é tratado em CSS, no globals.css, e não com o hook
+ * `useReducedMotion`. Motivo: o hook devolve null no servidor e o valor real
+ * só depois da hidratação. Trocar de `motion.div` pra `div` nesse meio-tempo
+ * gerava divergência de hidratação que o React não corrige ("This won't be
+ * patched up"), o `opacity: 0` vindo do servidor ficava grudado no DOM e o
+ * site inteiro aparecia em branco pra quem tem movimento reduzido ligado.
+ *
+ * Em CSS a regra vale desde a primeira pintura, sem depender de JavaScript.
  */
 export function Reveal({
   children,
@@ -22,12 +30,9 @@ export function Reveal({
   atraso = 0,
   deslocamento = 16,
 }: Props) {
-  const semMovimento = useReducedMotion();
-
-  if (semMovimento) return <div className={className}>{children}</div>;
-
   return (
     <motion.div
+      data-reveal
       className={className}
       initial={{ opacity: 0, y: deslocamento }}
       whileInView={{ opacity: 1, y: 0 }}

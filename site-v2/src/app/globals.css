@@ -49,4 +49,23 @@ body {
   html {
     scroll-behavior: auto;
   }
+
+  /*
+    Revelação nunca pode esconder conteúdo. Quem pediu menos movimento recebe o
+    conteúdo já no lugar, desde a primeira pintura, sem depender de JS.
+    O !important é proposital: precisa vencer o style inline que o motion
+    escreve no elemento. Ver o comentário em components/reveal.tsx.
+  */
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
