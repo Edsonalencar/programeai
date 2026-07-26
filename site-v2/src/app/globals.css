@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/*
+  Tokens da identidade ProgrameAi.
+  Fonte da verdade: ../../../identidade/design-guide.md
+  Cor nova entra aqui primeiro, nunca hardcoded no componente.
+*/
+@theme inline {
+  --color-paper: #ffffff;
+  --color-mist: #f5f6f8;
+  --color-ink: #0b1220;
+  --color-muted: #6b7280;
+  --color-line: #e5e7eb;
+  --color-teal: #0e7c7b;
+  --color-teal-dark: #0b6260;
+  --color-teal-soft: #dceceb;
+
+  --font-display: var(--font-geist-sans);
+  --font-body: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --radius-card: 14px;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--color-teal);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
