@@ -20,13 +20,13 @@ export function ContatoSection() {
       <div className="relative mx-auto max-w-2xl px-6 text-center">
         <Reveal>
           <div>
-            <p className="font-mono text-[0.7rem] tracking-[0.22em] text-teal uppercase">
+            <p className="font-mono text-rotulo text-teal uppercase">
               Vamos conversar
             </p>
-            <h2 className="font-display mt-4 text-[clamp(1.9rem,4.4vw,2.8rem)] leading-[1.08] font-extrabold tracking-tight text-balance">
+            <h2 className="font-display text-h2 mt-4 font-extrabold text-balance">
               Conte o que o seu negócio precisa resolver
             </h2>
-            <p className="mx-auto mt-5 max-w-[48ch] leading-relaxed text-muted">
+            <p className="text-lead mx-auto mt-5 max-w-[48ch] text-muted text-pretty">
               O diagnóstico é gratuito e sem compromisso. A gente entende a dor,
               vê o que faz sentido resolver primeiro e você decide depois disso.
             </p>
@@ -36,8 +36,7 @@ export function ContatoSection() {
                 Falar no WhatsApp
               </Botao>
             </div>
-            <div className="font-mono mt-8 flex flex-wrap justify-center gap-x-7 gap-y-2 text-[0.78rem] text-muted">
-              <span>{site.cidade} e remoto</span>
+            <div className="font-mono text-apoio mt-8 flex flex-wrap justify-center gap-x-7 gap-y-2 text-muted">
               <a
                 href={`mailto:${site.email}`}
                 className="transition-colors hover:text-teal"
@@ -61,16 +60,16 @@ export function SiteFooter() {
           <a href="#topo" className="text-lg">
             <Marca />
           </a>
-          <p className="mt-3 max-w-[34ch] text-sm leading-relaxed text-muted">
+          <p className="text-apoio mt-3 max-w-[34ch] text-muted text-pretty">
             {site.slogan}. Software sob medida pra quem leva o negócio a sério.
           </p>
         </div>
 
         <div>
-          <p className="font-mono text-[0.65rem] tracking-[0.2em] text-muted uppercase">
+          <p className="font-mono text-rotulo text-muted uppercase">
             Navegue
           </p>
-          <ul className="mt-4 space-y-2.5 text-sm">
+          <ul className="text-apoio mt-4 space-y-2.5">
             {nav.map((item) => (
               <li key={item.href}>
                 <a
@@ -85,10 +84,10 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <p className="font-mono text-[0.65rem] tracking-[0.2em] text-muted uppercase">
+          <p className="font-mono text-rotulo text-muted uppercase">
             Contato
           </p>
-          <ul className="mt-4 space-y-2.5 text-sm text-muted">
+          <ul className="text-apoio mt-4 space-y-2.5 text-muted">
             <li>
               <a
                 href={cta.principal}
@@ -122,9 +121,8 @@ export function SiteFooter() {
       </div>
 
       <div className="mx-auto mt-12 max-w-6xl border-t border-line px-6 pt-6">
-        <p className="text-[0.8rem] text-muted">
-          © {new Date().getFullYear()} ProgrameAi · Desenvolvimento de software ·{" "}
-          {site.cidade}
+        <p className="text-apoio text-muted">
+          © {new Date().getFullYear()} ProgrameAi · Desenvolvimento de software
         </p>
       </div>
     </footer>

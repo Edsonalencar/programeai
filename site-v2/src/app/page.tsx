@@ -10,9 +10,12 @@ import { duvidas } from "@/lib/duvidas";
 import { site } from "@/lib/site";
 
 /*
-  Dados estruturados. Portados do site atual (site/index.html), que já tinha
-  Person, ProfessionalService, SoftwareApplication e FAQPage. A recomendação do
-  Next 16 é renderizar como <script> em page.tsx, não via next/script.
+  Dados estruturados: Person, Organization e FAQPage. A recomendação do Next 16
+  é renderizar como <script> em page.tsx, não via next/script.
+
+  O site antigo (site/index.html) usava ProfessionalService com endereço em
+  Mossoró. Isso saiu de propósito: a operação é 100% online, então não existe
+  endereço nem área de atendimento física pra declarar.
 */
 const dadosEstruturados = {
   "@context": "https://schema.org",
@@ -37,18 +40,18 @@ const dadosEstruturados = {
         "Fintech",
         "LGPD",
       ],
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Mossoró",
-        addressRegion: "RN",
-        addressCountry: "BR",
-      },
       email: `mailto:${site.email}`,
       url: `${site.dominio}/`,
       sameAs: [site.github],
     },
     {
-      "@type": "ProfessionalService",
+      /*
+        Organization e não ProfessionalService: aquele é subtipo de LocalBusiness
+        e espera endereço e área de atendimento física, coisas que uma operação
+        100% online não tem. Declarar LocalBusiness sem endereço é schema
+        inválido, então o tipo acompanha o posicionamento.
+      */
+      "@type": "Organization",
       name: "ProgrameAi",
       description:
         "Desenvolvimento de software sob medida: sites, sistemas internos, CRM, automação de processos e SaaS. Engenharia com experiência em sistemas de alta criticidade.",
@@ -68,17 +71,7 @@ const dadosEstruturados = {
       },
       url: `${site.dominio}/`,
       telephone: "+55-84-99939-8021",
-      priceRange: "$$",
-      areaServed: [
-        { "@type": "City", name: "Mossoró" },
-        { "@type": "Country", name: "Brasil" },
-      ],
-      address: {
-        "@type": "PostalAddress",
-        addressLocality: "Mossoró",
-        addressRegion: "RN",
-        addressCountry: "BR",
-      },
+      areaServed: { "@type": "Country", name: "Brasil" },
       sameAs: [site.github],
     },
     {

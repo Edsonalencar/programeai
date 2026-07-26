@@ -20,15 +20,20 @@ const geistMono = Geist_Mono({
   não como nicho da empresa. A ProgrameAi constrói sites, sistemas e automações
   pra qualquer negócio; oferta de segmento é produto, com landing page própria.
 */
+/*
+  Lidera pelo resultado, engenharia entra como prova no fim. Modelo de operação
+  não entra: como o serviço é entregue não é o que faz alguém clicar.
+  Regra em _memoria/preferencias.md.
+*/
 const descricao =
-  "A ProgrameAi cria sites, sistemas, CRM e automações sob medida. Fundada por Edson Cesar de Alencar, engenheiro com mais de 5 anos em sistemas de alta criticidade. Mossoró/RN e atendimento remoto para todo o Brasil.";
+  "Sites, sistemas, CRM e automações sob medida que trazem cliente, organizam a operação e não caem quando você mais precisa. Feito por quem tem mais de 5 anos construindo sistemas de alta criticidade.";
 
 const tituloSocial =
   "ProgrameAi | Software sério que vira resultado pro seu negócio";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.dominio),
-  title: "ProgrameAi | Desenvolvimento de software sob medida em Mossoró/RN",
+  title: "ProgrameAi | Desenvolvimento de software sob medida para o seu negócio",
   description: descricao,
   authors: [{ name: "Edson Cesar de Alencar" }],
   alternates: { canonical: "/" },

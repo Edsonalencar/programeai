@@ -19,9 +19,9 @@ export const duvidas = [
       "Prestador de serviço, comércio e empresa que precisa de site, sistema interno ou automação. O que define o encaixe não é o setor, é ter um processo que hoje vive em planilha, WhatsApp ou caderno e precisa virar sistema. Para alguns segmentos existem soluções já empacotadas, com escopo e preço prontos.",
   },
   {
-    pergunta: "Atende fora de Mossoró?",
+    pergunta: "Atende empresa de qualquer lugar do Brasil?",
     resposta:
-      "Sim. Mossoró e região são o atendimento presencial, e o restante do Brasil é remoto. Todo o processo, do diagnóstico ao acompanhamento, funciona à distância.",
+      "Sim. O que define o encaixe é o problema que você tem, não o seu endereço. Diagnóstico, entrega e acompanhamento acontecem por WhatsApp e chamada de vídeo, e o sistema entra no ar do mesmo jeito. Você acompanha cada etapa falando direto comigo, nunca com um intermediário no meio.",
   },
   {
     pergunta: "O código do sistema fica sendo meu?",

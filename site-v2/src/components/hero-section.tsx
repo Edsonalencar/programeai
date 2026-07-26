@@ -44,17 +44,19 @@ export function HeroSection() {
         <div className="absolute inset-x-0 bottom-0 h-36 bg-linear-to-b from-transparent to-white" />
       </div>
 
-      <div className="relative mx-auto flex w-full max-w-4xl flex-1 flex-col items-center justify-center px-6 py-20 text-center">
+      {/* max-w-5xl e não 4xl: em 76.8px a linha "resultado pro seu negócio."
+          precisa de 954px e o 4xl só entregava 848px, jogando "negócio." pra
+          uma terceira linha órfã. Só o bloco do hero muda; o grid de conteúdo
+          das seções segue em max-w-6xl. */}
+      <div className="relative mx-auto flex w-full max-w-5xl flex-1 flex-col items-center justify-center px-6 py-20 text-center">
         <Reveal>
-          <p className="font-mono text-[0.66rem] tracking-[0.2em] text-teal uppercase sm:text-[0.7rem] sm:tracking-[0.22em]">
+          <p className="font-mono text-rotulo text-teal uppercase">
             <span aria-hidden="true">&gt;_</span> software sob medida
-            {/* a localização é reforço de busca local, não precisa brigar por espaço no celular */}
-            <span className="hidden sm:inline"> · Mossoró/RN e remoto</span>
           </p>
         </Reveal>
 
         <Reveal atraso={0.08}>
-          <h1 className="font-display mt-6 text-[clamp(2.4rem,6.2vw,4.2rem)] leading-[1.02] font-extrabold tracking-[-0.03em] text-balance">
+          <h1 className="font-display text-h1 mt-6 font-extrabold text-balance">
             Software sério que vira
             <br />
             <span className="text-teal">resultado pro seu negócio.</span>
@@ -62,7 +64,7 @@ export function HeroSection() {
         </Reveal>
 
         <Reveal atraso={0.16}>
-          <p className="mx-auto mt-7 max-w-[54ch] text-[1.05rem] leading-relaxed text-muted">
+          <p className="text-lead mx-auto mt-7 max-w-[54ch] text-muted text-pretty">
             Sites, sistemas e automações que trazem cliente, organizam a operação
             e não caem quando você mais precisa. Atrás disso tem cinco anos
             construindo software de produção, não um freela que some depois de
@@ -92,7 +94,7 @@ export function HeroSection() {
             className="group flex flex-col items-center gap-3"
             aria-label="Ir para as soluções"
           >
-            <span className="font-mono text-[0.6rem] tracking-[0.24em] text-muted uppercase">
+            <span className="font-mono text-rotulo text-muted uppercase">
               role pra ver
             </span>
             <span className="h-10 w-px bg-linear-to-b from-line to-transparent transition-all duration-300 group-hover:h-14 group-hover:from-teal" />
@@ -106,10 +108,10 @@ export function HeroSection() {
           {provas.map((prova, i) => (
             <Reveal key={prova.r} atraso={i * 0.06} deslocamento={10}>
               <div>
-                <div className="font-display text-xl font-extrabold tracking-[-0.02em]">
+                <div className="font-display text-subtitulo font-extrabold">
                   {prova.n}
                 </div>
-                <div className="mt-1 text-sm text-muted">{prova.r}</div>
+                <div className="text-apoio mt-1 text-muted">{prova.r}</div>
               </div>
             </Reveal>
           ))}

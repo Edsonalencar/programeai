@@ -2,8 +2,7 @@ export const site = {
   nome: "ProgrameAi",
   dominio: "https://programeai.com.br",
   slogan: "Onde ideias viram produtos e produtos viram negócios",
-  cidade: "Mossoró/RN",
-  email: "edson.cesar.alencar@gmail.com",
+  email: "atendimento@programeai.com",
   telefone: "+55 (84) 99939-8021",
   github: "https://github.com/Edsonalencar",
 } as const;
