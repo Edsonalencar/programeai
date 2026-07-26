@@ -22,13 +22,13 @@ export function ProcessoSection() {
       <div className="mx-auto max-w-6xl px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
           <div>
-            <p className="font-mono text-[0.7rem] tracking-[0.22em] text-teal uppercase">
+            <p className="font-mono text-rotulo text-teal uppercase">
               Como funciona
             </p>
-            <h2 className="font-display mt-4 text-[clamp(1.8rem,4vw,2.6rem)] leading-[1.1] font-extrabold tracking-tight text-balance">
+            <h2 className="font-display text-h2 mt-4 font-extrabold text-balance">
               Do diagnóstico ao sistema no ar
             </h2>
-            <p className="mt-4 text-[1.02rem] leading-relaxed text-muted">
+            <p className="text-lead mt-5 text-muted text-pretty">
               Escopo fechado, prazo dito na frente e acompanhamento depois da
               entrega. Sem orçamento no vácuo e sem projeto que não termina.
             </p>
@@ -44,7 +44,7 @@ export function ProcessoSection() {
             >
               <ul className="space-y-2.5">
                 {perguntasDiagnostico.map((item, i) => (
-                  <li key={item} className="flex items-center gap-2.5 text-sm">
+                  <li key={item} className="text-apoio flex items-center gap-2.5">
                     <span
                       className={`flex h-4 w-4 shrink-0 items-center justify-center rounded-full ${
                         i === 0
@@ -72,10 +72,10 @@ export function ProcessoSection() {
               texto="Site, sistema ou automação construídos pro seu processo, com preço fechado combinado antes de começar. Nada de template genérico com sua logo colada em cima."
             >
               <div className="flex flex-col justify-center gap-1 py-2 text-center">
-                <span className="font-display text-lg font-extrabold text-muted line-through">
+                <span className="font-display text-subtitulo font-extrabold text-muted line-through">
                   Seu problema.
                 </span>
-                <span className="font-display text-lg font-extrabold text-teal">
+                <span className="font-display text-subtitulo font-extrabold text-teal">
                   Resolvido.
                 </span>
               </div>
@@ -92,10 +92,12 @@ export function ProcessoSection() {
                 {/* sem número de disponibilidade aqui: seria um SLA que não foi
                     medido nem contratado, e promessa vazia queima confiança */}
                 <div className="flex items-baseline justify-between">
-                  <span className="font-mono text-[0.6rem] tracking-[0.12em] text-muted uppercase">
+                  {/* rótulo de dentro do cartão simulado: usa a sub-escala tela-*,
+                      senão os dois textos não caberiam lado a lado */}
+                  <span className="font-mono text-tela-mini tracking-widest text-muted uppercase">
                     manutenção e evolução
                   </span>
-                  <span className="font-mono text-[0.6rem] tracking-[0.12em] text-teal uppercase">
+                  <span className="font-mono text-tela-mini tracking-widest text-teal uppercase">
                     mês a mês
                   </span>
                 </div>
@@ -132,13 +134,15 @@ function Passo({
 }) {
   return (
     <div className="flex h-full flex-col">
-      <span className="font-mono flex h-9 w-9 items-center justify-center rounded-full border border-line bg-white text-[0.7rem] text-teal">
+      {/* tracking-normal anula o 0.14em do token: dentro do círculo o espaço
+          final do último caractere joga o número pra esquerda do centro */}
+      <span className="font-mono text-rotulo flex h-10 w-10 items-center justify-center rounded-full border border-line bg-white tracking-normal text-teal">
         {n}
       </span>
-      <h3 className="font-display mt-5 text-lg font-bold tracking-[-0.02em]">
+      <h3 className="font-display text-subtitulo mt-5 font-bold text-balance">
         {titulo}
       </h3>
-      <p className="mt-3 text-[0.95rem] leading-relaxed text-muted">{texto}</p>
+      <p className="text-corpo mt-3 text-muted text-pretty">{texto}</p>
       <div className="mt-6 flex flex-1 flex-col justify-end">
         <div className="rounded-2xl border border-line bg-white/70 p-4">
           {children}

@@ -72,13 +72,13 @@ export function SolucoesSection() {
       <div className="mx-auto max-w-6xl px-6">
         <Reveal className="mx-auto max-w-2xl text-center">
           <div>
-            <p className="font-mono text-[0.7rem] tracking-[0.22em] text-teal uppercase">
+            <p className="font-mono text-rotulo text-teal uppercase">
               Soluções
             </p>
-            <h2 className="font-display mt-4 text-[clamp(1.8rem,4vw,2.6rem)] leading-[1.1] font-extrabold tracking-tight text-balance">
+            <h2 className="font-display text-h2 mt-4 font-extrabold text-balance">
               O que a ProgrameAi constrói pro seu negócio
             </h2>
-            <p className="mt-4 text-[1.02rem] leading-relaxed text-muted">
+            <p className="text-lead mt-5 text-muted text-pretty">
               Três frentes que funcionam melhor juntas: ser encontrado por quem
               procura, organizar a operação por dentro e tirar o trabalho
               repetitivo das suas costas.
@@ -92,34 +92,36 @@ export function SolucoesSection() {
               key={bloco.n}
               className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16"
             >
+              {/* min-w-0 nos dois filhos do grid: sem isso o min-content do
+                  mockup vira o piso da coluna de texto e estoura em tela estreita */}
               <Reveal
-                className={i % 2 === 1 ? "lg:order-2" : undefined}
+                className={`min-w-0 ${i % 2 === 1 ? "lg:order-2" : ""}`}
                 deslocamento={20}
               >
                 <div>
                   <div className="flex items-baseline gap-3">
-                    <span className="font-mono text-[0.7rem] text-muted">
+                    <span className="font-mono text-rotulo tracking-normal text-muted">
                       {bloco.n}
                     </span>
-                    <span className="font-mono text-[0.7rem] tracking-[0.2em] text-teal uppercase">
+                    <span className="font-mono text-rotulo text-teal uppercase">
                       {bloco.rotulo}
                     </span>
                   </div>
 
-                  <h3 className="font-display mt-4 text-[clamp(1.4rem,2.6vw,1.9rem)] leading-[1.15] font-extrabold tracking-tight text-balance">
+                  <h3 className="font-display text-h3 mt-4 font-extrabold text-balance">
                     {bloco.titulo}
                   </h3>
 
-                  <p className="mt-4 max-w-[52ch] leading-relaxed text-muted">
+                  <p className="text-corpo mt-5 max-w-[52ch] text-muted text-pretty">
                     {bloco.texto}
                   </p>
 
                   <ul className="mt-7 space-y-3 border-t border-line pt-7">
                     {bloco.itens.map((item) => (
-                      <li key={item} className="flex gap-3 text-[0.95rem]">
+                      <li key={item} className="text-corpo flex gap-3">
                         <span
                           aria-hidden="true"
-                          className="mt-[0.55rem] h-1.5 w-1.5 shrink-0 rounded-full bg-teal"
+                          className="mt-[0.62rem] h-1.5 w-1.5 shrink-0 rounded-full bg-teal"
                         />
                         <span className="text-ink/85">{item}</span>
                       </li>
@@ -137,7 +139,7 @@ export function SolucoesSection() {
               </Reveal>
 
               <Reveal
-                className={i % 2 === 1 ? "lg:order-1" : undefined}
+                className={`min-w-0 ${i % 2 === 1 ? "lg:order-1" : ""}`}
                 atraso={0.1}
                 deslocamento={24}
               >

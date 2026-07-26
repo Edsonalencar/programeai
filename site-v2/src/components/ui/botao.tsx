@@ -14,8 +14,8 @@ const variantes: Record<Variante, string> = {
 };
 
 const tamanhos = {
-  md: "px-5 py-2.5 text-sm",
-  lg: "px-7 py-3.5 text-[0.95rem]",
+  md: "px-5 py-2.5 text-apoio",
+  lg: "px-7 py-3.5 text-corpo",
 } as const;
 
 type Props = ComponentProps<"a"> & {

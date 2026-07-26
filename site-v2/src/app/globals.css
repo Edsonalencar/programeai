@@ -20,6 +20,58 @@
   --font-mono: var(--font-geist-mono);
 
   --radius-card: 14px;
+
+  /*
+    Escala tipográfica. Mesma regra da cor: tamanho novo entra aqui primeiro,
+    nunca text-[Xrem] solto no componente.
+
+    Razão 1.25 entre degraus, fluida via clamp() nos títulos e fixa no corpo
+    (a diferença de corpo entre viewports é pequena demais pra justificar
+    fluido, e escala fixa mantém a leitura previsível).
+
+    Piso do site é 13px, no rótulo mono. O único lugar que desce disso é a
+    sub-escala `tela-*`, dos mockups, que simula interface em tamanho reduzido.
+    Wordmark continua na escala nativa do Tailwind (text-lg / text-xl): é
+    marca, não texto de leitura, e o tamanho dela é decisão de identidade.
+  */
+  --text-rotulo: 0.8125rem; /* 13px · rótulo mono maiúsculo, eyebrow, "01" */
+  --text-rotulo--line-height: 1.4;
+  --text-rotulo--letter-spacing: 0.14em;
+
+  --text-apoio: 0.9375rem; /* 15px · metadado, rodapé, letra miúda */
+  --text-apoio--line-height: 1.6;
+
+  --text-corpo: 1.0625rem; /* 17px · corpo padrão */
+  --text-corpo--line-height: 1.65;
+
+  --text-lead: 1.3125rem; /* 21px · parágrafo de abertura, título de cartão */
+  --text-lead--line-height: 1.55;
+
+  --text-subtitulo: clamp(1.4rem, 2.4vw, 1.625rem); /* 22 a 26px */
+  --text-subtitulo--line-height: 1.3;
+  --text-subtitulo--letter-spacing: -0.015em;
+
+  --text-h3: clamp(1.6rem, 3vw, 2.125rem); /* 25.6 a 34px */
+  --text-h3--line-height: 1.15;
+  --text-h3--letter-spacing: -0.02em;
+
+  --text-h2: clamp(2rem, 4.4vw, 3rem); /* 32 a 48px */
+  --text-h2--line-height: 1.1;
+  --text-h2--letter-spacing: -0.025em;
+
+  --text-h1: clamp(2.8rem, 6.4vw, 4.8rem); /* 44.8 a 76.8px */
+  --text-h1--line-height: 1.05;
+  --text-h1--letter-spacing: -0.03em;
+
+  /*
+    Sub-escala dos mockups. Interface simulada em tamanho reduzido, então
+    desce abaixo do piso do site de propósito. Não usar em texto de leitura.
+    Piso de 11px: abaixo disso não se lê nem em print.
+  */
+  --text-tela-mini: 0.6875rem; /* 11px · rótulo dentro do mockup */
+  --text-tela: 0.8125rem; /* 13px · texto dentro do mockup */
+  --text-tela-forte: 0.9375rem; /* 15px · título dentro do mockup */
+  --text-tela-num: 1.125rem; /* 18px · número em destaque no mockup */
 }
 
 html {
@@ -32,6 +84,7 @@ body {
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
+  font-kerning: normal;
 }
 
 ::selection {

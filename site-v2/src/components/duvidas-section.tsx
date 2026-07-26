@@ -14,10 +14,10 @@ export function DuvidasSection() {
       <div className="mx-auto max-w-3xl px-6">
         <Reveal className="text-center">
           <div>
-            <p className="font-mono text-[0.7rem] tracking-[0.22em] text-teal uppercase">
+            <p className="font-mono text-rotulo text-teal uppercase">
               Dúvidas
             </p>
-            <h2 className="font-display mt-4 text-[clamp(1.8rem,4vw,2.6rem)] leading-[1.1] font-extrabold tracking-tight text-balance">
+            <h2 className="font-display text-h2 mt-4 font-extrabold text-balance">
               O que costuma vir antes da conversa
             </h2>
           </div>
@@ -27,15 +27,15 @@ export function DuvidasSection() {
           {duvidas.map((item, i) => (
             <Reveal key={item.pergunta} atraso={i * 0.04} deslocamento={10}>
               <details className="group border-b border-line">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-left font-medium marker:content-none">
-                  <span>{item.pergunta}</span>
+                <summary className="text-lead flex cursor-pointer list-none items-center justify-between gap-6 py-6 text-left font-medium marker:content-none">
+                  <span className="text-pretty">{item.pergunta}</span>
                   <Plus
-                    className="h-4 w-4 shrink-0 text-teal transition-transform duration-200 group-open:rotate-45"
+                    className="h-5 w-5 shrink-0 text-teal transition-transform duration-200 group-open:rotate-45"
                     strokeWidth={2.5}
                     aria-hidden="true"
                   />
                 </summary>
-                <p className="max-w-[68ch] pb-6 leading-relaxed text-muted">
+                <p className="text-corpo max-w-[68ch] pb-6 text-muted text-pretty">
                   {item.resposta}
                 </p>
               </details>

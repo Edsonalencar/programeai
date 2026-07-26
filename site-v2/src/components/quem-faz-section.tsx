@@ -78,18 +78,20 @@ export function QuemFazSection() {
 
           <Reveal atraso={0.1}>
             <div>
-              <p className="font-mono text-[0.7rem] tracking-[0.22em] text-teal-soft uppercase">
+              <p className="font-mono text-rotulo text-teal-soft uppercase">
                 Quem faz
               </p>
-              <h2 className="font-display mt-4 text-[clamp(1.8rem,4vw,2.5rem)] leading-[1.1] font-extrabold tracking-tight text-balance">
+              <h2 className="font-display text-h2 mt-4 font-extrabold text-balance">
                 Tecnologia com dono, não com atendente
               </h2>
-              <p className="font-mono mt-3 text-[0.8rem] text-teal-soft/80">
+              <p className="font-mono text-apoio mt-3 text-teal-soft/80">
                 {/* as barras são decoração de "comentário de código", não um comentário JSX */}
                 {"// Edson Cesar de Alencar · fundador da ProgrameAi"}
               </p>
 
-              <p className="mt-6 max-w-[58ch] leading-relaxed text-white/75">
+              {/* texto claro sobre escuro perde peso aparente: leading e tracking
+                  um pouco mais soltos que o token compensam isso */}
+              <p className="text-corpo mt-6 max-w-[58ch] leading-[1.75] tracking-[0.01em] text-white/80 text-pretty">
                 Passei cinco anos em fintech e healthtech, construindo sistemas
                 onde erro não é bug: é dinheiro perdido, dado sensível exposto,
                 atendimento que não acontece. Trabalho com arquitetura sólida
@@ -97,18 +99,18 @@ export function QuemFazSection() {
                 entender nada disso, só precisa que funcione.
               </p>
 
-              <p className="font-mono mt-6 text-[0.72rem] tracking-[0.16em] text-teal-soft/70 uppercase">
+              <p className="font-mono text-rotulo mt-8 text-teal-soft/70 uppercase">
                 onde essa experiência foi construída
               </p>
 
               <ul className="mt-5 space-y-3 border-t border-white/10 pt-6">
                 {credenciais.map((item) => (
-                  <li key={item} className="flex gap-3 text-[0.93rem]">
+                  <li key={item} className="text-corpo flex gap-3 leading-[1.7]">
                     <span
                       aria-hidden="true"
-                      className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-soft"
+                      className="mt-[0.6rem] h-1.5 w-1.5 shrink-0 rounded-full bg-teal-soft"
                     />
-                    <span className="text-white/70">{item}</span>
+                    <span className="text-white/75">{item}</span>
                   </li>
                 ))}
               </ul>
@@ -119,7 +121,7 @@ export function QuemFazSection() {
                   href={site.github}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-mono inline-flex items-center rounded-full border border-white/15 px-5 py-2.5 text-[0.8rem] text-white/80 transition-colors hover:border-teal-soft hover:text-white"
+                  className="font-mono text-apoio inline-flex items-center rounded-full border border-white/15 px-5 py-2.5 text-white/80 transition-colors hover:border-teal-soft hover:text-white"
                 >
                   GitHub
                 </a>
@@ -132,10 +134,12 @@ export function QuemFazSection() {
           {diferenciais.map((item, i) => (
             <Reveal key={item.titulo} atraso={i * 0.07} deslocamento={18}>
               <div className="h-full rounded-2xl border border-white/10 bg-white/3 p-6 backdrop-blur-sm">
-                <h3 className="font-display text-[1.02rem] leading-snug font-bold">
+                <h3 className="font-display text-lead font-bold text-balance">
                   {item.titulo}
                 </h3>
-                <p className="mt-3 text-[0.9rem] leading-relaxed text-white/60">
+                {/* 15px aqui é decisão de medida, não de timidez: em coluna de
+                    ~270px, 17px daria 31 caracteres por linha e ficaria pior */}
+                <p className="text-apoio mt-3 leading-[1.7] text-white/65 text-pretty">
                   {item.texto}
                 </p>
               </div>

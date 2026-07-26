@@ -18,7 +18,7 @@ export function SiteHeader() {
             <a
               key={item.href}
               href={item.href}
-              className="text-sm text-muted transition-colors hover:text-ink"
+              className="text-apoio text-muted transition-colors hover:text-ink"
             >
               {item.label}
             </a>
