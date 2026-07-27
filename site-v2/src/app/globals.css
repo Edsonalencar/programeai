@@ -23,9 +23,43 @@
   */
   --color-zap-papel: #ece5dd;
 
+  /*
+    Tokens da sub-marca Agenda Cheia, a oferta pra clínica de estética.
+    Fonte da verdade: ../../../identidade/agenda-cheia/design-guide.md
+
+    Vivem aqui, no mesmo arquivo, porque é uma rota do mesmo site e o Tailwind v4
+    lê um @theme só. O prefixo `ac-` isola o mundo visual: nada de teal na rota
+    /agenda-cheia e nada de champagne no resto do site. São públicos diferentes.
+  */
+  --color-ac-espresso: #14110f;
+  --color-ac-carvao: #1e1a16;
+  --color-ac-champagne: #c9a96a;
+  --color-ac-champagne-claro: #e0c894;
+  --color-ac-marfim: #ece5d9;
+  --color-ac-creme: #f7f3ec;
+  --color-ac-tinta: #2a241c;
+  --color-ac-linha: #332e27;
+
   --font-display: var(--font-geist-sans);
   --font-body: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+
+  /*
+    Serifado editorial do Agenda Cheia. O design-guide pede a stack do sistema
+    (Didot, Bodoni MT, Hoefler Text), mas essa stack só existe na Apple: no
+    Android, que é onde a médica abre o link da bio, ela cai em Georgia e o alto
+    contraste de revista de beleza simplesmente não aparece.
+    Playfair Display entrega o mesmo desenho em qualquer aparelho, self-hosted
+    pelo next/font, e carrega só na rota /agenda-cheia.
+
+    O fallback dentro do `var()` não é decoração: sem ele, nas páginas onde
+    `--font-playfair` não existe (a home, que usa a serifada no cartão de
+    produto), o `var()` sem saída invalida a declaração inteira e a fonte cai na
+    sans herdada do body. O texto ficava idêntico ao resto do site, e o cartão
+    perdia justamente o sinal de que ali começa outra marca.
+  */
+  --font-editorial: var(--font-playfair, "Didot"), "Bodoni MT", "Hoefler Text",
+    "Big Caslon", Garamond, Georgia, serif;
 
   --radius-card: 14px;
 
@@ -72,6 +106,28 @@
   --text-h1--letter-spacing: -0.03em;
 
   /*
+    Sub-escala do Agenda Cheia. Serifado de alto contraste pede régua própria:
+    o tracking negativo forte da sans (-0.03em) fecha o serifado e mata o
+    contraste que é justamente o ponto dele. Aqui o espaçamento fica quase
+    neutro e a altura de linha um pouco mais solta, do jeito editorial.
+  */
+  --text-ac-rotulo: 0.8125rem; /* 13px · eyebrow em caixa alta, bem espaçada */
+  --text-ac-rotulo--line-height: 1.4;
+  --text-ac-rotulo--letter-spacing: 0.22em;
+
+  --text-ac-h3: clamp(1.45rem, 2.8vw, 1.9rem);
+  --text-ac-h3--line-height: 1.25;
+  --text-ac-h3--letter-spacing: -0.005em;
+
+  --text-ac-h2: clamp(1.9rem, 4.2vw, 2.9rem);
+  --text-ac-h2--line-height: 1.14;
+  --text-ac-h2--letter-spacing: -0.01em;
+
+  --text-ac-h1: clamp(2.6rem, 6vw, 4.4rem);
+  --text-ac-h1--line-height: 1.08;
+  --text-ac-h1--letter-spacing: -0.012em;
+
+  /*
     Sub-escala dos mockups. Interface simulada em tamanho reduzido, então
     desce abaixo do piso do site de propósito. Não usar em texto de leitura.
     Piso de 11px: abaixo disso não se lê nem em print.
@@ -104,6 +160,20 @@ body {
   outline: 2px solid var(--color-teal);
   outline-offset: 3px;
   border-radius: 4px;
+}
+
+/*
+  Dentro da rota do Agenda Cheia o acento da interface troca de teal pra
+  champagne. Sem isso, a seleção de texto e o anel de foco continuariam entregando
+  a marca-mãe numa página que fala com outro público.
+*/
+[data-marca="agenda-cheia"] ::selection {
+  background: var(--color-ac-champagne);
+  color: var(--color-ac-espresso);
+}
+
+[data-marca="agenda-cheia"] :focus-visible {
+  outline-color: var(--color-ac-champagne);
 }
 
 @media (prefers-reduced-motion: reduce) {
