@@ -1,8 +1,8 @@
 import Link from "next/link";
 import { IconeWhatsapp, Marca } from "@/components/marca";
 import { MalhaNeural } from "@/components/malha-neural";
+import { QuizLead } from "@/components/quiz-lead";
 import { Reveal } from "@/components/reveal";
-import { Botao } from "@/components/ui/botao";
 import { cta, nav, produtos, rotas, site } from "@/lib/site";
 
 export function ContatoSection() {
@@ -18,33 +18,57 @@ export function ContatoSection() {
       />
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_50%_50%,rgba(245,246,248,0.92)_0%,rgba(245,246,248,0.6)_70%,rgba(245,246,248,0)_100%)]" />
 
-      <div className="relative mx-auto max-w-2xl px-6 text-center">
+      {/*
+        Aqui era um formulário. Trocou por quiz porque formulário pede dado e não
+        devolve nada: quem preenche paga um custo e recebe "aguarde contato". O
+        quiz devolve uma leitura do cenário, então quem chega do outro lado já se
+        reconheceu num diagnóstico em vez de ter virado só um contato.
+
+        A ordem das perguntas é a estratégia, e o porquê de cada posição está em
+        src/lib/quiz.ts. O WhatsApp fica abaixo, como atalho pra quem tem pressa.
+      */}
+      <div className="relative mx-auto max-w-2xl px-6">
         <Reveal>
           <div>
-            <p className="font-mono text-rotulo text-teal uppercase">
-              Vamos conversar
-            </p>
-            <h2 className="font-display text-h2 mt-4 font-extrabold text-balance">
-              Conte o que o seu negócio precisa resolver
-            </h2>
-            <p className="text-lead mx-auto mt-5 max-w-[48ch] text-muted text-pretty">
-              O diagnóstico é gratuito e sem compromisso. A gente entende a dor,
-              vê o que faz sentido resolver primeiro e você decide depois disso.
-            </p>
-            <div className="mt-9 flex justify-center">
-              <Botao href={cta.diagnostico} tamanho="lg">
-                <IconeWhatsapp className="h-4.5 w-4.5" />
-                Falar no WhatsApp
-              </Botao>
+            <div className="text-center">
+              <p className="font-mono text-rotulo text-teal uppercase">
+                Diagnóstico em um minuto
+              </p>
+              <h2 className="font-display text-h2 mt-4 font-extrabold text-balance">
+                Descubra o que está travando o seu negócio
+              </h2>
+              <p className="text-lead mx-auto mt-5 max-w-[48ch] text-muted text-pretty">
+                Seis perguntas, um minuto, e no fim você recebe a leitura do seu
+                cenário e por onde eu começaria. Sem proposta, sem compromisso.
+              </p>
             </div>
-            <div className="font-mono text-apoio mt-8 flex flex-wrap justify-center gap-x-7 gap-y-2 text-muted">
-              <a
-                href={`mailto:${site.email}`}
-                className="transition-colors hover:text-teal"
-              >
-                {site.email}
-              </a>
-              <span>{site.telefone}</span>
+
+            <div className="mt-10">
+              <QuizLead />
+            </div>
+
+            <div className="mt-8 text-center">
+              <p className="text-apoio text-muted">
+                Prefere falar agora?{" "}
+                <a
+                  href={cta.diagnostico}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-medium text-teal transition-colors hover:text-teal-dark"
+                >
+                  <IconeWhatsapp className="h-4 w-4" />
+                  Chamar no WhatsApp
+                </a>
+              </p>
+              <div className="font-mono text-apoio mt-5 flex flex-wrap justify-center gap-x-7 gap-y-2 text-muted">
+                <a
+                  href={`mailto:${site.email}`}
+                  className="transition-colors hover:text-teal"
+                >
+                  {site.email}
+                </a>
+                <span>{site.telefone}</span>
+              </div>
             </div>
           </div>
         </Reveal>
