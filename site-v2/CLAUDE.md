@@ -25,6 +25,56 @@ névoa. O escuro aparece uma vez, pra dar peso onde a decisão de confiar aconte
 - `lucide-react` pra ícones
 - Fontes Geist e Geist Mono via `next/font`
 
+## Rotas
+
+- `/` — site institucional. Ritmo de fundo: branco (hero, soluções), névoa
+  (produtos), branco (projetos), névoa (processo), escuro (quem faz), branco
+  (dúvidas), névoa (contato).
+- `/crm` — página do ProgrameAi CRM, produto próprio vendido por assinatura
+  mensal. Usa o header e o rodapé da marca-mãe.
+- `/agenda-cheia` — oferta para clínica de medicina estética, empacotada como
+  **sub-marca com identidade própria** (escuro, champagne, serifado editorial).
+  Header, rodapé e tokens próprios. Ver `identidade/agenda-cheia/design-guide.md`.
+
+Âncora da home sempre com `/` na frente (`/#solucoes`), porque header e rodapé
+também aparecem nas páginas de produto. Tudo centralizado em `src/lib/site.ts`.
+
+## Onde vive o conteúdo
+
+Copy e dados não ficam soltos no componente. Cada página tem uma fonte única:
+
+- `src/lib/projetos.ts` — portfólio (alimenta a seção da home e o schema `ItemList`)
+- `src/lib/crm.ts` — página do CRM
+- `src/lib/agenda-cheia.ts` — página do Agenda Cheia
+- `src/lib/duvidas.ts` — FAQ (seção visível e schema `FAQPage`)
+
+## Honestidade no que vai pro ar
+
+- **Portfólio rotula o vínculo real.** `natureza` distingue entrega para cliente,
+  produto próprio e projeto pessoal. Nunca embaralhar: some na primeira pergunta
+  de reunião.
+- **Número só se for verificável e nosso.** Dado de operação de cliente
+  (faturamento, volume diário) fica fora. Ver o checklist em
+  `../identidade/projetos/dorado-da-sorte/apresentacao-portfolio.md`.
+- **O CRM não promete o que ainda não faz.** Hoje não tem perfis de acesso (RBAC)
+  nem multiempresa, e nenhuma linha da página sugere que tem. Quando existir,
+  atualizar `src/lib/crm.ts`.
+- **Nenhuma das duas páginas de produto mostra preço.** O fluxo comercial pede
+  diagnóstico antes de orçamento e as âncoras de valor ainda estão em validação.
+- **Publicidade médica tem regra.** A página do Agenda Cheia fala de conformidade
+  com o CFM como cuidado de processo, nunca como garantia. Nada de promessa de
+  resultado de procedimento.
+
+## Print de tela, e a exceção à regra do mockup
+
+`src/components/tela.tsx` é a única porta pra imagem de interface. Existe porque
+no portfólio e na página de produto a captura **prova** que o sistema roda, e um
+mockup desenhado provaria o contrário. Fora daí a regra do mockup em div continua
+valendo.
+
+Todo print vem de dados de demonstração, sem nome, telefone ou documento real.
+Arquivos em `public/projetos/`, com largura e altura reais declaradas no dado.
+
 ## Posicionamento (regra que já foi violada uma vez)
 
 O core da ProgrameAi é **sites, sistemas e automações** para qualquer negócio:
@@ -63,8 +113,23 @@ O core da ProgrameAi é **sites, sistemas e automações** para qualquer negóci
 
 ## Pendências conhecidas
 
-- Sem menu de navegação no celular (só o CTA). Decidir se vale um menu.
-- Falta imagem de Open Graph (`opengraph-image`), hoje o metadata aponta pra nada.
-- Falta favicon com a marca, ainda é o do scaffold.
-- O case do Dorado da Sorte não está no site: depende de autorização escrita do
-  cliente, ver `../_memoria/empresa.md`.
+- **O case do Dorado da Sorte está publicado com nome, prints e link, mas a
+  autorização por escrito do cliente ainda não veio.** Decisão do Edson, tomada
+  com o risco na mesa. Pedir o ok e, no mesmo e-mail, um depoimento de 2 a 3
+  frases. Ver `../identidade/projetos/dorado-da-sorte/apresentacao-portfolio.md` §9.
+- **O CRM é vendido como assinatura, mas o produto é single-tenant.** Pra sustentar
+  assinatura de verdade faltam multiempresa, perfis de acesso e cobrança
+  recorrente automatizada. A página contorna isso vendendo instância dedicada e
+  implantação, sem prometer o que não existe. Enquanto isso, cada assinatura é uma
+  instalação manual.
+- **O nome "Agenda Cheia" não passou por checagem de domínio, arroba e INPI.**
+  A página já está no ar com ele. Checar antes de investir em divulgação.
+- Falta imagem de Open Graph (`opengraph-image`) nas três rotas, hoje o metadata
+  aponta pra nada.
+- A serifada do Agenda Cheia é Playfair Display via `next/font`, e não a stack do
+  sistema que o design-guide da sub-marca pede. Motivo em
+  `src/app/agenda-cheia/layout.tsx`. Vale atualizar o design-guide.
+- O endereço público do Mind Safe não está em `../_memoria/empresa.md`, então o
+  card dele fica sem link. Confirmar a URL com o Edson.
+- Sem seção de depoimento em nenhuma página. É a prova social que falta, e
+  depende de pedir aos clientes.
