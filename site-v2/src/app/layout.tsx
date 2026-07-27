@@ -38,6 +38,19 @@ export const metadata: Metadata = {
   authors: [{ name: "Edson Cesar de Alencar" }],
   alternates: { canonical: "/" },
   robots: { index: true, follow: true, "max-image-preview": "large" },
+  /*
+    Os arquivos vivem em public/, não em app/. O app/favicon.ico do scaffold
+    saiu porque no App Router ele gera a rota /favicon.ico e vence o de public,
+    o que fazia o ícone da marca nunca aparecer.
+    SVG declarado primeiro: navegador moderno prefere o vetorial e o .ico fica
+    de reserva pra quem não suporta.
+  */
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/favicon.ico", sizes: "256x256" },
+    ],
+  },
   openGraph: {
     type: "website",
     siteName: site.nome,
