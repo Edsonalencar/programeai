@@ -32,6 +32,9 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+# .env.example não tem segredo nenhum, só documenta as variáveis do destino do
+# lead. Precisa ir pro repo, senão quem clona não sabe o que precisa preencher.
+!.env.example
 
 # vercel
 .vercel
