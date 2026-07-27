@@ -29,6 +29,26 @@ type Props = ComponentProps<"a"> & {
 };
 
 /**
+ * As classes do botão, sem o elemento.
+ *
+ * Existe porque o `Botao` daqui é sempre um link, e o formulário de captação
+ * precisa de um `<button type="submit">` de verdade. Em vez de duplicar a
+ * aparência lá, o submit pede as classes aqui: a identidade do botão continua
+ * tendo um dono só.
+ */
+export function classesBotao({
+  variante = "primario",
+  tamanho = "md",
+  className = "",
+}: {
+  variante?: Variante;
+  tamanho?: keyof typeof tamanhos;
+  className?: string;
+} = {}) {
+  return `${base} ${variantes[variante]} ${tamanhos[tamanho]} ${className}`;
+}
+
+/**
  * Link com cara de botão. Os destinos possíveis são três: WhatsApp, uma âncora
  * da home ou uma página de produto do próprio site.
  *
@@ -45,7 +65,7 @@ export function Botao({
 }: Props) {
   const href = typeof resto.href === "string" ? resto.href : "";
   const externo = href.startsWith("http");
-  const classes = `${base} ${variantes[variante]} ${tamanhos[tamanho]} ${className}`;
+  const classes = classesBotao({ variante, tamanho, className });
 
   if (href.startsWith("/")) {
     return (
