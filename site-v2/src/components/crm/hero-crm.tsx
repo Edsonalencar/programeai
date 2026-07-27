@@ -1,11 +1,11 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { MalhaNeural } from "@/components/malha-neural";
 import { IconeWhatsapp } from "@/components/marca";
 import { Reveal } from "@/components/reveal";
 import { Tela } from "@/components/tela";
 import { Botao } from "@/components/ui/botao";
 import { ciclo } from "@/lib/crm";
-import { cta } from "@/lib/site";
+import { apps, cta } from "@/lib/site";
 
 /*
   Abertura da página do CRM. Fica no mundo visual da marca-mãe (branco, teal,
@@ -65,9 +65,36 @@ export function HeroCrm() {
               </Botao>
             </div>
           </Reveal>
+
+          {/*
+            O endereço do sistema em produção logo abaixo do CTA. Não é
+            navegação, é prova: nenhuma frase de copy convence tanto quanto o
+            produto estar no ar e clicável. O ponto pulsando reforça que está
+            rodando agora, não que existiu um dia.
+          */}
+          <Reveal atraso={0.32}>
+            <p className="font-mono text-apoio mt-7 flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-muted">
+              <span className="inline-flex items-center gap-2">
+                <span aria-hidden="true" className="relative flex h-2 w-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-teal opacity-70" />
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-teal" />
+                </span>
+                No ar em
+              </span>
+              <a
+                href={apps.crm}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-teal transition-colors hover:text-teal-dark"
+              >
+                crm.programeai.com.br
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={2.5} />
+              </a>
+            </p>
+          </Reveal>
         </div>
 
-        <Reveal className="mt-16" atraso={0.32} deslocamento={24}>
+        <Reveal className="mt-16" atraso={0.4} deslocamento={24}>
           <Tela
             src="/projetos/crm-dashboard.png"
             alt="Dashboard do ProgrameAi CRM, com valor em negociação, propostas em aberto, taxa de conversão e funil de oportunidades por estágio"
@@ -83,7 +110,7 @@ export function HeroCrm() {
           cinco palavras o que a página vai detalhar em cinco seções, e mostra que
           é um caminho contínuo e não uma lista de módulos soltos.
         */}
-        <Reveal className="mt-14" atraso={0.4} deslocamento={12}>
+        <Reveal className="mt-14" atraso={0.48} deslocamento={12}>
           <ol className="flex flex-wrap items-center justify-center gap-x-3 gap-y-4 border-t border-line pt-8">
             {ciclo.map((etapa, i) => (
               <li key={etapa.nome} className="flex items-center gap-3">

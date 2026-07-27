@@ -117,11 +117,12 @@ O core da ProgrameAi é **sites, sistemas e automações** para qualquer negóci
   autorização por escrito do cliente ainda não veio.** Decisão do Edson, tomada
   com o risco na mesa. Pedir o ok e, no mesmo e-mail, um depoimento de 2 a 3
   frases. Ver `../identidade/projetos/dorado-da-sorte/apresentacao-portfolio.md` §9.
-- **O CRM é vendido como assinatura, mas o produto é single-tenant.** Pra sustentar
-  assinatura de verdade faltam multiempresa, perfis de acesso e cobrança
-  recorrente automatizada. A página contorna isso vendendo instância dedicada e
-  implantação, sem prometer o que não existe. Enquanto isso, cada assinatura é uma
-  instalação manual.
+- **O CRM está em produção em `crm.programeai.com.br`, mas o produto é
+  single-tenant.** Pra sustentar assinatura de verdade faltam multiempresa,
+  perfis de acesso e cobrança recorrente automatizada. A página contorna isso
+  vendendo instância dedicada e implantação, sem prometer o que não existe.
+  Enquanto isso, cada novo assinante é uma instalação manual. Endereços de
+  sistema em produção vivem em `apps`, em `src/lib/site.ts`.
 - **O nome "Agenda Cheia" não passou por checagem de domínio, arroba e INPI.**
   A página já está no ar com ele. Checar antes de investir em divulgação.
 - Falta imagem de Open Graph (`opengraph-image`) nas três rotas, hoje o metadata

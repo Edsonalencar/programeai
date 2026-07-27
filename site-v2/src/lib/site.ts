@@ -28,6 +28,16 @@ export const rotas = {
   agendaCheia: "/agenda-cheia",
 } as const;
 
+/**
+ * Endereços de sistema em produção. Não são rotas do site, são os produtos
+ * rodando de verdade, e é por isso que ficam separados: o link daqui vale como
+ * prova, não como navegação.
+ */
+export const apps = {
+  crm: "https://crm.programeai.com.br",
+  crmLogin: "https://crm.programeai.com.br/login",
+} as const;
+
 /** Monta o link do WhatsApp já com a mensagem de entrada, pra saber de onde veio o lead. */
 export function whatsapp(mensagem: string) {
   return `https://wa.me/5584999398021?text=${encodeURIComponent(mensagem)}`;

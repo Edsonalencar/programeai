@@ -1,4 +1,4 @@
-import { rotas } from "@/lib/site";
+import { apps, rotas } from "@/lib/site";
 
 /*
   Projetos que a ProgrameAi mostra. Fonte única: alimenta a seção da home e o
@@ -79,7 +79,7 @@ export const projetos: Projeto[] = [
     nome: "ProgrameAi CRM",
     natureza: "Produto próprio",
     categoria: "Sistema de gestão comercial",
-    periodo: "Disponível por assinatura",
+    periodo: "Em produção · por assinatura",
     resumo:
       "O CRM que acompanha a agência do primeiro contato ao último boleto: clientes, funil, propostas, projetos e financeiro conversando entre si.",
     destaques: [
@@ -93,6 +93,8 @@ export const projetos: Projeto[] = [
     altura: 959,
     alt: "Dashboard do ProgrameAi CRM, com indicadores comerciais e o funil de oportunidades por estágio",
     interno: rotas.crm,
+    externo: apps.crm,
+    externoRotulo: "crm.programeai.com.br",
   },
   {
     slug: "mind-safe",

@@ -4,7 +4,7 @@ import { IconeWhatsapp } from "@/components/marca";
 import { Reveal } from "@/components/reveal";
 import { Botao } from "@/components/ui/botao";
 import { assinatura, diferenciais, seguranca, stack } from "@/lib/crm";
-import { cta, site } from "@/lib/site";
+import { apps, cta, site } from "@/lib/site";
 
 /*
   A parte de baixo da página: por que é bem-feito, o que sustenta por dentro e
@@ -215,7 +215,22 @@ export function PlanoCrm() {
                   Ver antes de decidir
                 </Botao>
               </div>
-              <div className="font-mono text-apoio mt-8 flex flex-wrap justify-center gap-x-7 gap-y-2 text-muted">
+              {/* quem já assina não precisa passar pelo WhatsApp pra entrar no
+                  sistema. O acesso fica discreto, como convém a um link que não
+                  serve pra converter ninguém */}
+              <p className="text-apoio mt-8 text-muted">
+                Já assina?{" "}
+                <a
+                  href={apps.crmLogin}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-medium text-teal transition-colors hover:text-teal-dark"
+                >
+                  Entrar no sistema
+                </a>
+              </p>
+
+              <div className="font-mono text-apoio mt-6 flex flex-wrap justify-center gap-x-7 gap-y-2 text-muted">
                 <a
                   href={`mailto:${site.email}`}
                   className="transition-colors hover:text-teal"

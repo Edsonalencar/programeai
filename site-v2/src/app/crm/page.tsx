@@ -13,7 +13,7 @@ import {
 } from "@/components/crm/prova-crm";
 import { SiteHeader } from "@/components/site-header";
 import { WhatsappFlutuante } from "@/components/whatsapp-flutuante";
-import { cta, rotas, site } from "@/lib/site";
+import { apps, cta, rotas, site } from "@/lib/site";
 
 /*
   Página do ProgrameAi CRM, produto próprio vendido por assinatura mensal.
@@ -67,6 +67,12 @@ const dadosEstruturados = {
   inLanguage: "pt-BR",
   description: descricao,
   url: `${site.dominio}${rotas.crm}`,
+  /*
+    `installUrl` aponta pro sistema em produção, não pra esta página. É o campo
+    que diz ao Google que existe uma aplicação real por trás da página de venda.
+  */
+  installUrl: apps.crm,
+  sameAs: apps.crm,
   screenshot: `${site.dominio}/projetos/crm-dashboard.png`,
   featureList: [
     "Cadastro de clientes com linha de tempo de relacionamento e follow-up agendado",

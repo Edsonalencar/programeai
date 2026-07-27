@@ -191,24 +191,28 @@ export function ProjetosSection() {
                 <div className="mt-auto">
                   <Chips stack={projeto.stack} />
 
-                  {projeto.interno ? (
-                    <Link
-                      href={projeto.interno}
-                      className="text-corpo mt-6 inline-flex items-center gap-2 font-medium text-teal transition-colors hover:text-teal-dark"
-                    >
-                      Conhecer o produto
-                      <ArrowRight className="h-4 w-4" strokeWidth={2} />
-                    </Link>
-                  ) : null}
+                  {/* os dois links convivem quando o projeto tem página aqui
+                      dentro e sistema no ar: um leva à oferta, o outro é a
+                      prova de que ela existe. Numa linha só, pra não virar
+                      pilha de chamadas concorrendo entre si */}
+                  <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+                    {projeto.interno ? (
+                      <Link
+                        href={projeto.interno}
+                        className="text-corpo inline-flex items-center gap-2 font-medium text-teal transition-colors hover:text-teal-dark"
+                      >
+                        Conhecer o produto
+                        <ArrowRight className="h-4 w-4" strokeWidth={2} />
+                      </Link>
+                    ) : null}
 
-                  {projeto.externo && projeto.externoRotulo ? (
-                    <div className="mt-6">
+                    {projeto.externo && projeto.externoRotulo ? (
                       <LinkExterno
                         href={projeto.externo}
                         rotulo={projeto.externoRotulo}
                       />
-                    </div>
-                  ) : null}
+                    ) : null}
+                  </div>
                 </div>
               </article>
             </Reveal>
