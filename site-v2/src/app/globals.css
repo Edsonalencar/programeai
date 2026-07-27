@@ -24,6 +24,19 @@
   --color-zap-papel: #ece5dd;
 
   /*
+    Estado de erro de formulário. O design-guide proíbe vermelho-alarme como cor
+    de marca, e isso continua valendo: esses dois tons não aparecem em nenhum
+    título, botão ou moldura. Existem só pra dizer "esse campo está errado", que
+    é informação que precisa de contraste e não pode depender de cor sozinha
+    (por isso todo erro também vem escrito por extenso).
+
+    São vermelhos dessaturados, escolhidos pra passar contraste AA sobre o fundo
+    de cada marca: `alerta` sobre branco e névoa, `ac-alerta` sobre o espresso.
+  */
+  --color-alerta: #b42318;
+  --color-ac-alerta: #e39a86;
+
+  /*
     Tokens da sub-marca Agenda Cheia, a oferta pra clínica de estética.
     Fonte da verdade: ../../../identidade/agenda-cheia/design-guide.md
 
