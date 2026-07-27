@@ -48,6 +48,81 @@ Copy e dados não ficam soltos no componente. Cada página tem uma fonte única:
 - `src/lib/agenda-cheia.ts` — página do Agenda Cheia
 - `src/lib/duvidas.ts` — FAQ (seção visível e schema `FAQPage`)
 
+## Captação de lead
+
+A home usa **quiz de qualificação**, o Agenda Cheia ainda usa formulário.
+
+Arquivos e papéis:
+
+- `src/lib/quiz.ts` — as perguntas, a ordem e a lógica de diagnóstico. **O
+  cabeçalho do arquivo explica por que cada pergunta está na posição em que
+  está. Ler antes de mexer.**
+- `src/lib/leads.ts` — contrato do contato: campos por origem, limites e
+  validação. Também o tipo do estado do formulário.
+- `src/app/acoes/leads.ts` — a Server Action. Arquivo `"use server"` só exporta
+  função assíncrona, por isso o tipo e o `ESTADO_INICIAL` moram em `leads.ts`.
+- `src/lib/entrega-lead.ts` — para onde o lead vai, e o contrato do payload.
+- `src/components/quiz-lead.tsx` — o quiz da home.
+- `src/components/formulario-lead.tsx` — o formulário, hoje só do Agenda Cheia.
+
+### Por que quiz e não formulário
+
+Formulário pede dado e devolve "aguarde contato": quem preenche paga um custo e
+não recebe nada. O quiz devolve a leitura do cenário, então quem chega do outro
+lado já se reconheceu num diagnóstico em vez de ter virado só um contato.
+
+A estrutura é a **Conversa de Qualificação** de `../_memoria/principios-comerciais.md`
+(Pilar 2, Blair Enns) automatizada. As três regras dele que estão codificadas:
+
+- **Diagnosticar antes de prescrever.** O passo 3 pergunta o que a inércia custa,
+  antes de qualquer menção a solução ou preço. É a Conversa de Valor, e é o que
+  ancora o orçamento em resultado em vez de em tabela.
+- **Falar de dinheiro cedo e sem constrangimento.** A faixa de investimento é
+  perguntada, com a razão dita na tela, e sempre com a saída "não sei ainda".
+- **Moderar o entusiasmo.** Quem responde "só pesquisando" não recebe convite pra
+  reunião nem botão de WhatsApp no resultado. Empurrar call em quem não pediu
+  queima a autoridade que o diagnóstico acabou de construir. Isso é a função do
+  campo `tom` no `Diagnostico`.
+
+### Regras que valem manter
+
+- **A ordem das perguntas é a estratégia, não arrumação.** Dinheiro depois de
+  custo, contato por último. Trocar a ordem desmonta a lógica: ver o cabeçalho de
+  `src/lib/quiz.ts`.
+- **Só nome e WhatsApp são obrigatórios.** Campo obrigatório a mais é gente que
+  desiste no meio.
+- **Validar sempre no servidor.** Server Action é um POST público contra a rota.
+  As respostas do quiz chegam como JSON e passam por `sanitizarRespostas`, que
+  aceita só id de pergunta e valor de opção que existem no arquivo.
+- **O lead viaja em dois formatos.** `qualificacao` em código, pra relatório, e
+  `resumo` por extenso, pro minuto antes de ligar pro cliente. Quem atende não
+  vai decifrar `{"custo":["folha"]}`.
+- **Erro nunca é só cor.** Borda, `aria-invalid` e a frase escrita embaixo. O
+  token `alerta` (e `ac-alerta`) existe só pra isso, nunca como cor de marca.
+- **Cada troca de passo reenquadra o cartão e move o foco pro título.** Sem o
+  reenquadramento a pessoa aterrissa no meio da pergunta seguinte e parece que a
+  página pulou. Sem o foco, quem usa teclado ou leitor de tela não é avisado de
+  que a pergunta mudou.
+- **WhatsApp continua na página, como atalho abaixo do quiz.** Quem tem pressa
+  não deve ser obrigado a responder seis perguntas.
+- **O quiz depende de JavaScript.** `useActionState` é o que mostra erro por
+  campo e o diagnóstico. Se um dia isso pesar, o caminho é aceitar o POST sem
+  estado e redirecionar pra uma página de resultado.
+
+### Destino do lead
+
+`entregarLead` escolhe em cascata, e a cascata é o que segura a falha:
+
+1. **ProgrameAi CRM**, com `CRM_LEADS_URL` e `CRM_LEADS_TOKEN`. É o destino
+   definitivo: lead da ProgrameAi nasce no sistema da ProgrameAi.
+2. **Webhook genérico**, com `LEADS_WEBHOOK_URL`. Recebe o mesmo JSON e serve de
+   ponte pro que estiver à mão, sem este código conhecer fornecedor nenhum.
+3. **Registro no log**, prefixo `[lead]`, sempre. Rede de segurança, não destino.
+
+O corpo enviado é o tipo `PayloadLead`, e é ele o contrato que o endpoint do CRM
+precisa aceitar quando existir. Variáveis em `.env.example`, nenhuma
+`NEXT_PUBLIC_`: tudo é lido dentro da ação e não chega ao navegador.
+
 ## Honestidade no que vai pro ar
 
 - **Portfólio rotula o vínculo real.** `natureza` distingue entrega para cliente,
@@ -123,6 +198,25 @@ O core da ProgrameAi é **sites, sistemas e automações** para qualquer negóci
   vendendo instância dedicada e implantação, sem prometer o que não existe.
   Enquanto isso, cada novo assinante é uma instalação manual. Endereços de
   sistema em produção vivem em `apps`, em `src/lib/site.ts`.
+- **O formulário de captação está no ar sem destino definitivo.** O CRM ainda não
+  expõe endpoint de ingestão de lead, então a cascata em `src/lib/entrega-lead.ts`
+  está escrita e testada mas nenhuma variável está preenchida. Enquanto isso o
+  lead só existe no log do servidor, com prefixo `[lead]`, e isso depende de
+  alguém ir ler o log. Duas saídas, em ordem de preferência: expor o endpoint no
+  CRM (é o destino que a página vende) ou, se demorar, apontar
+  `LEADS_WEBHOOK_URL` pra qualquer relay hoje mesmo.
+- **Sem limite de envio por origem.** Nada impede a mesma pessoa (ou um robô que
+  passe da armadilha) de mandar cem leads. A armadilha resolve robô simples e é o
+  que existe hoje; se aparecer spam de verdade, o lugar de tratar é na ação.
+- **O Agenda Cheia continua com formulário, e a home já não tem.** As duas páginas
+  divergiram de propósito, porque o quiz foi decidido só pra ProgrameAi. Levar o
+  quiz pra lá é uma decisão em aberto: as perguntas seriam outras (faltas no mês,
+  procedimentos, número de profissionais). Enquanto isso `formulario-lead.tsx`
+  mantém o tema `site` sem uso.
+- **Não existe medição de abandono do quiz.** Não dá pra saber em qual passo as
+  pessoas desistem, que é justamente o dado que diria se seis perguntas são
+  demais. Um evento por passo respondido resolveria, e depende de escolher a
+  ferramenta de analytics.
 - **O nome "Agenda Cheia" não passou por checagem de domínio, arroba e INPI.**
   A página já está no ar com ele. Checar antes de investir em divulgação.
 - Falta imagem de Open Graph (`opengraph-image`) nas três rotas, hoje o metadata
