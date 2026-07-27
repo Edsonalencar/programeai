@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { FormularioLead } from "@/components/formulario-lead";
 import { Reveal } from "@/components/reveal";
 import { IconeWhatsapp } from "@/components/marca";
-import { Botao } from "@/components/ui/botao";
 import { passos } from "@/lib/agenda-cheia";
 import { cta, rotas, site } from "@/lib/site";
 
@@ -129,36 +129,55 @@ export function ContatoAc() {
         className="pointer-events-none absolute top-1/2 left-1/2 h-[32rem] w-[32rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(201,169,106,0.13)_0%,rgba(201,169,106,0)_68%)]"
       />
 
-      <div className="relative mx-auto max-w-2xl px-6 text-center">
+      {/*
+        Mesma escolha da home: formulário primeiro, WhatsApp como atalho abaixo.
+        Aqui pesa ainda mais, porque a médica costuma ler a página entre um
+        atendimento e outro, quando não dá pra puxar conversa. Deixar o contato
+        leva três campos e ela segue o dia.
+      */}
+      <div className="relative mx-auto max-w-2xl px-6">
         <Reveal>
           <div>
-            <p className="text-ac-rotulo text-ac-champagne uppercase">
-              Vamos conversar
-            </p>
-            <h2 className="font-editorial text-ac-h2 text-ac-marfim mt-5 text-balance">
-              Quantas faltas a sua clínica teve no último mês?
-            </h2>
-            <p className="text-lead text-ac-marfim/65 mx-auto mt-7 max-w-[46ch] leading-[1.7] text-pretty">
-              Se você não sabe a resposta, essa já é a primeira coisa que vale
-              descobrir. São quinze minutos, é gratuito e você não sai de lá com
-              proposta na mão se não quiser.
-            </p>
-
-            <div className="mt-10 flex justify-center">
-              <Botao href={cta.agendaCheia} variante="champagne" tamanho="lg">
-                <IconeWhatsapp className="h-4.5 w-4.5" />
-                Falar no WhatsApp
-              </Botao>
+            <div className="text-center">
+              <p className="text-ac-rotulo text-ac-champagne uppercase">
+                Vamos conversar
+              </p>
+              <h2 className="font-editorial text-ac-h2 text-ac-marfim mt-5 text-balance">
+                Quantas faltas a sua clínica teve no último mês?
+              </h2>
+              <p className="text-lead text-ac-marfim/65 mx-auto mt-7 max-w-[46ch] leading-[1.7] text-pretty">
+                Se você não sabe a resposta, essa já é a primeira coisa que vale
+                descobrir. São quinze minutos, é gratuito e você não sai de lá
+                com proposta na mão se não quiser.
+              </p>
             </div>
 
-            <div className="text-apoio text-ac-marfim/45 mt-9 flex flex-wrap justify-center gap-x-7 gap-y-2 font-mono">
-              <a
-                href={`mailto:${site.email}`}
-                className="hover:text-ac-champagne transition-colors"
-              >
-                {site.email}
-              </a>
-              <span>{site.telefone}</span>
+            <div className="mt-11">
+              <FormularioLead origem="agenda-cheia" />
+            </div>
+
+            <div className="mt-8 text-center">
+              <p className="text-apoio text-ac-marfim/55">
+                Prefere falar agora?{" "}
+                <a
+                  href={cta.agendaCheia}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-ac-champagne hover:text-ac-champagne-claro inline-flex items-center gap-1.5 font-medium transition-colors"
+                >
+                  <IconeWhatsapp className="h-4 w-4" />
+                  Chamar no WhatsApp
+                </a>
+              </p>
+              <div className="text-apoio text-ac-marfim/45 mt-5 flex flex-wrap justify-center gap-x-7 gap-y-2 font-mono">
+                <a
+                  href={`mailto:${site.email}`}
+                  className="hover:text-ac-champagne transition-colors"
+                >
+                  {site.email}
+                </a>
+                <span>{site.telefone}</span>
+              </div>
             </div>
           </div>
         </Reveal>
