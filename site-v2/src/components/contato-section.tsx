@@ -1,8 +1,9 @@
+import Link from "next/link";
 import { IconeWhatsapp, Marca } from "@/components/marca";
 import { MalhaNeural } from "@/components/malha-neural";
 import { Reveal } from "@/components/reveal";
 import { Botao } from "@/components/ui/botao";
-import { cta, nav, site } from "@/lib/site";
+import { cta, nav, produtos, rotas, site } from "@/lib/site";
 
 export function ContatoSection() {
   return (
@@ -55,14 +56,33 @@ export function ContatoSection() {
 export function SiteFooter() {
   return (
     <footer className="border-t border-line bg-white py-14">
-      <div className="mx-auto grid max-w-6xl gap-10 px-6 sm:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="mx-auto grid max-w-6xl gap-10 px-6 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
-          <a href="#topo" className="text-lg">
+          <Link href={rotas.home} className="text-lg">
             <Marca />
-          </a>
+          </Link>
           <p className="text-apoio mt-3 max-w-[34ch] text-muted text-pretty">
             {site.slogan}. Software sob medida pra quem leva o negócio a sério.
           </p>
+        </div>
+
+        {/* Coluna própria pros produtos: no rodapé é onde quem chegou ao fim da
+            página procura o caminho, e as duas páginas de oferta são o destino
+            mais valioso do site. */}
+        <div>
+          <p className="font-mono text-rotulo text-muted uppercase">Produtos</p>
+          <ul className="text-apoio mt-4 space-y-2.5">
+            {produtos.map((produto) => (
+              <li key={produto.href}>
+                <Link
+                  href={produto.href}
+                  className="text-muted transition-colors hover:text-teal"
+                >
+                  {produto.nome}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
 
         <div>
@@ -72,12 +92,12 @@ export function SiteFooter() {
           <ul className="text-apoio mt-4 space-y-2.5">
             {nav.map((item) => (
               <li key={item.href}>
-                <a
+                <Link
                   href={item.href}
                   className="text-muted transition-colors hover:text-ink"
                 >
                   {item.label}
-                </a>
+                </Link>
               </li>
             ))}
           </ul>
