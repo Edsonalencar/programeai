@@ -1,4 +1,4 @@
-import { Marca, Simbolo } from "@/components/marca";
+import { Glifo, Marca } from "@/components/marca";
 import { Botao } from "@/components/ui/botao";
 import { cta, nav } from "@/lib/site";
 
@@ -11,7 +11,8 @@ export function SiteHeader() {
           className="flex items-center gap-2.5 text-xl"
           aria-label="ProgrameAi, ir para o topo"
         >
-          <Simbolo className="h-7 w-7 shrink-0" />
+          {/* 24px: o glifo é subordinado ao wordmark, não concorre com ele */}
+          <Glifo className="h-6 w-auto shrink-0" />
           <Marca />
         </a>
 
