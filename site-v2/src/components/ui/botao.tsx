@@ -1,6 +1,7 @@
+import Link from "next/link";
 import type { ComponentProps, ReactNode } from "react";
 
-type Variante = "primario" | "fantasma" | "discreto";
+type Variante = "primario" | "fantasma" | "discreto" | "champagne";
 
 const base =
   "inline-flex items-center justify-center gap-2 rounded-full font-medium transition-all duration-200 active:scale-[0.98]";
@@ -11,6 +12,9 @@ const variantes: Record<Variante, string> = {
   fantasma:
     "border border-line bg-white/70 text-ink backdrop-blur-sm hover:border-teal hover:text-teal",
   discreto: "text-teal hover:text-teal-dark",
+  /* acento do Agenda Cheia. Texto escuro sobre o dourado, como pede o design-guide da sub-marca. */
+  champagne:
+    "bg-ac-champagne text-ac-espresso font-semibold hover:bg-ac-champagne-claro shadow-[0_10px_30px_-12px_rgba(201,169,106,0.5)]",
 };
 
 const tamanhos = {
@@ -24,7 +28,14 @@ type Props = ComponentProps<"a"> & {
   children: ReactNode;
 };
 
-/** Link com cara de botão. Todo CTA do site vai pro WhatsApp ou pra uma âncora. */
+/**
+ * Link com cara de botão. Os destinos possíveis são três: WhatsApp, uma âncora
+ * da home ou uma página de produto do próprio site.
+ *
+ * Rota interna sai como `next/link` pra navegar sem recarregar a página inteira;
+ * link externo abre em outra aba com `rel` seguro. Quem chama não precisa saber
+ * de nada disso, só passa o href.
+ */
 export function Botao({
   variante = "primario",
   tamanho = "md",
@@ -32,11 +43,21 @@ export function Botao({
   children,
   ...resto
 }: Props) {
-  const externo = typeof resto.href === "string" && resto.href.startsWith("http");
+  const href = typeof resto.href === "string" ? resto.href : "";
+  const externo = href.startsWith("http");
+  const classes = `${base} ${variantes[variante]} ${tamanhos[tamanho]} ${className}`;
+
+  if (href.startsWith("/")) {
+    return (
+      <Link href={href} className={classes} {...resto}>
+        {children}
+      </Link>
+    );
+  }
 
   return (
     <a
-      className={`${base} ${variantes[variante]} ${tamanhos[tamanho]} ${className}`}
+      className={classes}
       {...(externo ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       {...resto}
     >
