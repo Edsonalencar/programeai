@@ -1,10 +1,17 @@
 @AGENTS.md
 
-# Site da ProgrameAi (v2)
+# Site da ProgrameAi
 
 Site institucional da ProgrameAi. Herda tom de voz, marca e contexto de negócio
 da raiz do MazyOS (`_memoria/` e `identidade/`). Não duplicar essas informações
 aqui.
+
+Esta pasta se chamava `site-v2/` e foi promovida a `site/` em 28/07/2026, quando
+o site estático antigo (um `index.html`) foi apagado. Não existe mais uma versão
+anterior convivendo ao lado: `site/` é o site.
+
+A reestruturação em andamento está desenhada em [`ARQUITETURA.md`](ARQUITETURA.md),
+que é o plano, enquanto este arquivo é o registro do que já está de pé.
 
 ## Direção de design
 
@@ -62,6 +69,10 @@ Arquivos e papéis:
 - `src/app/acoes/leads.ts` — a Server Action. Arquivo `"use server"` só exporta
   função assíncrona, por isso o tipo e o `ESTADO_INICIAL` moram em `leads.ts`.
 - `src/lib/entrega-lead.ts` — para onde o lead vai, e o contrato do payload.
+- `src/lib/email.ts` — transporte SMTP. Serviço opcional: sem `SMTP_HOST`, nada
+  é enviado e o lead segue normalmente.
+- `src/lib/email-diagnostico.ts` — o e-mail que entrega a leitura por escrito a
+  quem informou o endereço. Respeita o `tom` do diagnóstico como a tela respeita.
 - `src/components/quiz-lead.tsx` — o quiz da home.
 - `src/components/formulario-lead.tsx` — o formulário, hoje só do Agenda Cheia.
 
@@ -90,7 +101,16 @@ A estrutura é a **Conversa de Qualificação** de `../_memoria/principios-comer
   custo, contato por último. Trocar a ordem desmonta a lógica: ver o cabeçalho de
   `src/lib/quiz.ts`.
 - **Só nome e WhatsApp são obrigatórios.** Campo obrigatório a mais é gente que
-  desiste no meio.
+  desiste no meio. O e-mail é opcional, e o rótulo dele diz o que a pessoa ganha
+  ao preencher ("pra receber a leitura por escrito"): campo opcional sem motivo
+  declarado quase ninguém preenche.
+- **A página só promete o uso que o código faz.** A frase abaixo do botão declara
+  todos os usos do e-mail, inclusive o envio ocasional, porque é ali que o
+  consentimento é dado. Mudar o que o e-mail faz obriga a mudar aquela frase no
+  mesmo commit.
+- **Quem só pesquisa não recebe convite pra reunião, nem no e-mail.** O `tom` do
+  diagnóstico vale nos dois canais. O e-mail de `tom: "estudo"` não marca hora e
+  não cria urgência.
 - **Validar sempre no servidor.** Server Action é um POST público contra a rota.
   As respostas do quiz chegam como JSON e passam por `sanitizarRespostas`, que
   aceita só id de pergunta e valor de opção que existem no arquivo.
@@ -114,14 +134,80 @@ A estrutura é a **Conversa de Qualificação** de `../_memoria/principios-comer
 `entregarLead` escolhe em cascata, e a cascata é o que segura a falha:
 
 1. **ProgrameAi CRM**, com `CRM_LEADS_URL` e `CRM_LEADS_TOKEN`. É o destino
-   definitivo: lead da ProgrameAi nasce no sistema da ProgrameAi.
+   definitivo: lead da ProgrameAi nasce no sistema da ProgrameAi. O endpoint é
+   `POST /api/v1/leads/intake`, documentado em `apps/api/ENDPOINTS.md` do CRM:
+   cria o cliente com status `LEAD` e o contato principal, guarda o resumo do
+   quiz na nota, deduplica por telefone (o mesmo número não abre segundo
+   cadastro) e emite a notificação `LEAD_RECEIVED` na hora.
 2. **Webhook genérico**, com `LEADS_WEBHOOK_URL`. Recebe o mesmo JSON e serve de
    ponte pro que estiver à mão, sem este código conhecer fornecedor nenhum.
 3. **Registro no log**, prefixo `[lead]`, sempre. Rede de segurança, não destino.
 
-O corpo enviado é o tipo `PayloadLead`, e é ele o contrato que o endpoint do CRM
-precisa aceitar quando existir. Variáveis em `.env.example`, nenhuma
-`NEXT_PUBLIC_`: tudo é lido dentro da ação e não chega ao navegador.
+O corpo enviado é o tipo `PayloadLead`, que do outro lado é o `IntakeLeadDto`. O
+CRM responde **400 a campo que não conhece**, então renomear campo aqui derruba a
+captação em produção sem quebrar teste nenhum deste lado. Variáveis em
+`.env.example`, nenhuma `NEXT_PUBLIC_`: tudo é lido dentro da ação e não chega ao
+navegador.
+
+### O que o lead recebe de volta
+
+Quem informou o e-mail **e** respondeu o quiz recebe a leitura por escrito, com o
+mesmo conteúdo da tela. Isso existe porque, sem isso, quem fechava a aba não
+ficava com nada na mão, e o endereço nunca era validado.
+
+O envio acontece **depois** de o lead estar entregue e **nunca** derruba a
+resposta: SMTP fora do ar vira linha de log, não lead perdido. A ordem em
+`registrarLead` é essa de propósito, e o `await` também: promessa solta em
+segundo plano morre quando o runtime encerra a invocação.
+
+## Deploy
+
+O site roda na MESMA VPS do CRM, atrás do mesmo Traefik, no mesmo padrão:
+imagem no Docker Hub, rede externa `traefik-proxy`, resolver ACME vindo de
+`ACME_RESOLVER` e o `.env` gerado no host pelo workflow.
+
+- `next.config.ts` → `output: "standalone"`. **Não troque por `export`**: o quiz
+  usa Server Action e precisa de runtime Node.
+- `Dockerfile` → build em três estágios. `server.js` não serve `public` nem
+  `.next/static` sozinho, e é por isso que as duas pastas são copiadas para
+  dentro do standalone. Sem elas, o site sobe sem CSS e sem fonte.
+- `docker-compose.site.yml` → dois routers: o apex e o `www`, que só redireciona
+  301 para o apex. Dois hosts servindo o mesmo conteúdo dividiriam o sinal de SEO.
+  O nome tem o sufixo `site` de propósito, para não colidir com o compose do CRM
+  se um dia os dois caírem no mesmo diretório.
+- `../.github/workflows/site.yml` → build e deploy juntos (o CRM os separa
+  porque tem banco; o site é sem estado). O último passo confere que
+  `https://<domínio>/` responde 200, com espera para a primeira emissão do
+  certificado.
+
+Nenhuma variável entra em build-time: o site não tem `NEXT_PUBLIC_` nenhuma, e
+tudo que ele lê é lido dentro da Server Action. Trocar uma credencial é
+reiniciar o container, não reconstruir a imagem.
+
+**Segredos que o repositório precisa ter:** `DOCKERHUB_USERNAME`,
+`DOCKERHUB_TOKEN`, `SSH_HOST`, `SSH_USER`, `SSH_KEY`, `SSH_PORT`, `DEPLOY_DIR`,
+`ACME_RESOLVER`, `SITE_DOMAIN`, `CRM_LEADS_URL`, `CRM_LEADS_TOKEN`,
+`LEADS_WEBHOOK_URL` e os `SMTP_*` com o `MAIL_FROM`. O checklist com os valores,
+o DNS e a ordem de execução está em [`../CONFIGURACAO.md`](../CONFIGURACAO.md).
+
+## Ser encontrado, e ser citado por IA
+
+Um cliente já chegou por recomendação do ChatGPT e fechou projeto. Isso torna a
+legibilidade da entidade um canal de aquisição, não um detalhe técnico, e é o
+que explica três decisões:
+
+- **O grafo do `page.tsx` usa `@id` e se referencia.** `WebSite`, `Person` e
+  `Organization` são a MESMA história contada uma vez, não três entidades
+  soltas. É essa ligação que permite a um modelo responder quem é a ProgrameAi.
+- **`robots.ts` declara os robôs de IA um a um**, mesmo já liberando `*`.
+  Permissão explícita é a diferença entre não bloqueado e convidado, e protege
+  de bloqueio herdado. `Google-Extended` não afeta a busca do Google.
+- **`sameAs` é a confirmação externa da entidade.** Hoje só o GitHub está lá.
+  Cada perfil que apontar de volta para o site (LinkedIn, Instagram, Google Meu
+  Negócio) aumenta a confiança de quem cita a marca sem nunca ter falado com ela.
+
+Imagem social: `src/lib/og.tsx` gera os cartões por código, com o mundo visual
+de cada marca. Um arquivo `opengraph-image.tsx` por rota só declara o texto.
 
 ## Honestidade no que vai pro ar
 
@@ -198,13 +284,17 @@ O core da ProgrameAi é **sites, sistemas e automações** para qualquer negóci
   vendendo instância dedicada e implantação, sem prometer o que não existe.
   Enquanto isso, cada novo assinante é uma instalação manual. Endereços de
   sistema em produção vivem em `apps`, em `src/lib/site.ts`.
-- **O formulário de captação está no ar sem destino definitivo.** O CRM ainda não
-  expõe endpoint de ingestão de lead, então a cascata em `src/lib/entrega-lead.ts`
-  está escrita e testada mas nenhuma variável está preenchida. Enquanto isso o
-  lead só existe no log do servidor, com prefixo `[lead]`, e isso depende de
-  alguém ir ler o log. Duas saídas, em ordem de preferência: expor o endpoint no
-  CRM (é o destino que a página vende) ou, se demorar, apontar
-  `LEADS_WEBHOOK_URL` pra qualquer relay hoje mesmo.
+- **A captação só grava no CRM depois de as variáveis serem preenchidas.** O
+  endpoint de ingestão existe e está testado dos dois lados, mas `CRM_LEADS_TOKEN`
+  (aqui) e `LEAD_INTAKE_TOKEN` + `LEAD_INTAKE_OWNER_EMAIL` (na API do CRM)
+  precisam receber o mesmo segredo, gerado com `openssl rand -base64 48`. Até
+  isso acontecer, o lead continua caindo só no log com prefixo `[lead]`.
+- **A nutrição de quem deixou o e-mail é manual.** Não existe plataforma de
+  envio: a lista é o conjunto de clientes do CRM que têm e-mail, filtrável pela
+  tag da origem, e a saída da lista é responder "sai" (é o que o e-mail promete,
+  e é o que precisa ser honrado à mão). A estrutura da nutrição está em
+  `../_memoria/nutricao.md`. Quando o volume justificar, o caminho é uma
+  ferramenta de envio com descadastro automático.
 - **Sem limite de envio por origem.** Nada impede a mesma pessoa (ou um robô que
   passe da armadilha) de mandar cem leads. A armadilha resolve robô simples e é o
   que existe hoje; se aparecer spam de verdade, o lugar de tratar é na ação.
@@ -219,12 +309,19 @@ O core da ProgrameAi é **sites, sistemas e automações** para qualquer negóci
   ferramenta de analytics.
 - **O nome "Agenda Cheia" não passou por checagem de domínio, arroba e INPI.**
   A página já está no ar com ele. Checar antes de investir em divulgação.
-- Falta imagem de Open Graph (`opengraph-image`) nas três rotas, hoje o metadata
-  aponta pra nada.
+- **O domínio ainda aponta pro servidor errado.** Em 27/07/2026,
+  `programeai.com.br` resolvia para um Easypanel (`195.35.40.23`) que servia
+  certificado autoassinado e 404 em todas as rotas, enquanto o CRM rodava noutra
+  máquina. Enquanto o A do apex e o do `www` não apontarem para a VPS do CRM,
+  o deploy publica e ninguém alcança.
+- **O site tem três páginas, e isso é pouco para busca orgânica.** Uma one-page
+  com FAQ não dá superfície para responder pergunta específica, que é o que
+  Google e IA citam. Faltam páginas de serviço e conteúdo que respondam uma
+  dúvida por página.
+- **Nenhum perfil externo confirma a entidade além do GitHub.** Sem Google Meu
+  Negócio, LinkedIn e Instagram apontando de volta, o `sameAs` fica manco.
 - A serifada do Agenda Cheia é Playfair Display via `next/font`, e não a stack do
   sistema que o design-guide da sub-marca pede. Motivo em
   `src/app/agenda-cheia/layout.tsx`. Vale atualizar o design-guide.
-- O endereço público do Mind Safe não está em `../_memoria/empresa.md`, então o
-  card dele fica sem link. Confirmar a URL com o Edson.
 - Sem seção de depoimento em nenhuma página. É a prova social que falta, e
   depende de pedir aos clientes.
