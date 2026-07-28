@@ -19,6 +19,8 @@ e estiverem preenchidos):
 3. `_memoria/estrategia.md` — foco atual, prioridades, prazos
 4. `_memoria/comercial.md` — estrutura comercial: posicionamento, oferta, funil, preços
 5. `_memoria/principios-comerciais.md` — filosofia de negócio destilada das referências
+6. `_memoria/jornada-de-compra.md` — como o cliente decide comprar software, etapa por etapa
+7. `_memoria/nutricao.md` — régua de nutrição: segmentação, cadência e formato dos envios
 
 Usar essas informações como base pra qualquer resposta ou decisão. Ao
 sugerir prioridades, formatos ou abordagens, considerar o foco atual
@@ -175,6 +177,14 @@ Prospecção é o gargalo. Sempre que fizer sentido, empurrar constância de
 presença e prospecção — inclusive lembrar o Edson de prospectar quando ele
 estiver mergulhado em entrega. Presença (site, GMN, link in bio, carrossel)
 tem prioridade sobre refinamento de produto até o funil estar de pé.
+
+## Configuração pendente
+
+O que já está em código mas ainda não está ligado (DNS, secrets de repositório,
+credenciais) vive em [`CONFIGURACAO.md`](CONFIGURACAO.md), com checklist e com o
+comando que confere cada item. Ao terminar uma tarefa que crie uma dependência
+de configuração externa, acrescentar o item lá em vez de deixar a pendência
+solta numa conversa.
 
 ## Regras de organização
 

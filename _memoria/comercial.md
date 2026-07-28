@@ -58,6 +58,9 @@ Presença (Instagram + Google Meu Negócio) → Captura (link in bio + formulár
 site) → Conversa (WhatsApp + call de 15 min de diagnóstico) → Fechamento
 (proposta via template) → Pós (onboarding + upsell recorrência).
 
+Como o cliente decide em cada etapa desse funil está em [`jornada-de-compra.md`](jornada-de-compra.md),
+e o que acontece com quem entra sem estar pronto pra comprar está em [`nutricao.md`](nutricao.md).
+
 - Inbound (escala com o tempo): carrossel no Instagram + Google Meu Negócio. Conteúdo que educa o micro dono de negócio.
 - Outbound (venda rápida): prospecção ativa de autônomos locais (Mossoró e região). Vira skill via `/mapear-rotinas`.
 
