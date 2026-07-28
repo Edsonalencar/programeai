@@ -1,0 +1,82 @@
+# Deploy de produção do site. Mesmo padrão do CRM: o roteamento e o TLS ficam
+# a cargo do Traefik que já roda no host, através da rede externa
+# "traefik-proxy", e o resolver ACME vem de ACME_RESOLVER.
+#
+# O nome do arquivo é `docker-compose.site.yml`, e não `.prod.yml` como o do
+# CRM, de propósito: os dois vivem na MESMA VPS e um DEPLOY_DIR configurado
+# errado faria o deploy do site sobrescrever o compose do CRM sem avisar.
+# Nomes distintos tornam esse erro inofensivo.
+#
+# A imagem vem do Docker Hub (publicada pelo workflow .github/workflows/site.yml)
+# e as variáveis vêm do arquivo .env que o mesmo workflow gera no diretório de
+# deploy. Este arquivo NÃO faz build: em desenvolvimento use `npm run dev`.
+#
+# Nome do projeto Compose: isola redes e containers numa VPS compartilhada, em
+# vez de depender do nome da pasta de deploy.
+name: site-programeai
+
+services:
+  site:
+    image: ${DOCKERHUB_USERNAME}/programeai-site:${IMAGE_TAG:-latest}
+    container_name: programeai-site
+    restart: unless-stopped
+    # Rotação do log local: sem limite, o json-file cresce até encher o disco.
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
+    environment:
+      NODE_ENV: production
+      # Destino do lead. Ver site/src/lib/entrega-lead.ts.
+      CRM_LEADS_URL: ${CRM_LEADS_URL}
+      CRM_LEADS_TOKEN: ${CRM_LEADS_TOKEN}
+      LEADS_WEBHOOK_URL: ${LEADS_WEBHOOK_URL}
+      # Envio do diagnóstico por e-mail. Sem SMTP_HOST, o lead continua sendo
+      # registrado e só o e-mail deixa de sair.
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT:-587}
+      SMTP_SECURE: ${SMTP_SECURE:-false}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      MAIL_FROM: ${MAIL_FROM}
+    networks:
+      - traefik
+    healthcheck:
+      # /robots.txt é rota do próprio app (app/robots.ts) e não depende de
+      # banco nem de rede externa: responde se o Next está servindo.
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/robots.txt >/dev/null || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+    labels:
+      - traefik.enable=true
+      - traefik.docker.network=traefik-proxy
+      - traefik.http.services.site.loadbalancer.server.port=3000
+
+      # Router do domínio canônico.
+      - traefik.http.routers.site.rule=Host(`${SITE_DOMAIN:-programeai.com.br}`)
+      - traefik.http.routers.site.entrypoints=websecure
+      - traefik.http.routers.site.tls=true
+      - traefik.http.routers.site.tls.certresolver=${ACME_RESOLVER}
+      - traefik.http.routers.site.service=site
+
+      # Router do www, que existe só para redirecionar 301 ao canônico. Duas
+      # versões do mesmo site respondendo nos dois hosts dividiria o sinal de
+      # SEO entre eles e faria a IA citar ora um, ora outro endereço.
+      - traefik.http.routers.site-www.rule=Host(`www.${SITE_DOMAIN:-programeai.com.br}`)
+      - traefik.http.routers.site-www.entrypoints=websecure
+      - traefik.http.routers.site-www.tls=true
+      - traefik.http.routers.site-www.tls.certresolver=${ACME_RESOLVER}
+      - traefik.http.routers.site-www.middlewares=site-www-para-apex
+      - traefik.http.routers.site-www.service=site
+      - traefik.http.middlewares.site-www-para-apex.redirectregex.regex=^https://www\.(.*)
+      - traefik.http.middlewares.site-www-para-apex.redirectregex.replacement=https://$${1}
+      - traefik.http.middlewares.site-www-para-apex.redirectregex.permanent=true
+
+networks:
+  # Criada fora deste compose, compartilhada com o Traefik e com o CRM.
+  traefik:
+    external: true
+    name: traefik-proxy

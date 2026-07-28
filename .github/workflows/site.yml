@@ -1,0 +1,155 @@
+name: Site - build e publicação
+
+# Publica o site na VPS que já hospeda o CRM, atrás do mesmo Traefik.
+#
+# Build e deploy no MESMO workflow, ao contrário do CRM, que os separa. O motivo
+# é o risco: o CRM tem banco e migration, então publicar é decisão. O site é
+# sem estado, o rollback é trocar a tag da imagem, e um passo manual entre build
+# e deploy só garantiria site desatualizado.
+#
+# `paths` limita o gatilho ao site: este repositório também guarda memória de
+# negócio, conteúdo e scripts, e commit nesses arquivos não deve gastar runner.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "site/**"
+      - ".github/workflows/site.yml"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag da imagem a publicar (latest ou o SHA de um commit, para rollback)"
+        default: latest
+
+# Um deploy por vez. Sem isso, dois pushes seguidos disputam o mesmo diretório
+# na VPS e o segundo pode subir a imagem do primeiro.
+concurrency:
+  group: site-deploy
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Login no Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Configurar Buildx
+        uses: docker/setup-buildx-action@v3
+
+      # O `npm run build` roda dentro do Dockerfile e é o portão de qualidade:
+      # erro de TypeScript falha o build e nenhuma imagem é publicada.
+      - name: Build e push da imagem
+        if: github.event_name == 'push'
+        uses: docker/build-push-action@v6
+        with:
+          context: site
+          file: site/Dockerfile
+          push: true
+          tags: |
+            ${{ secrets.DOCKERHUB_USERNAME }}/programeai-site:latest
+            ${{ secrets.DOCKERHUB_USERNAME }}/programeai-site:${{ github.sha }}
+          cache-from: type=gha,scope=programeai-site
+          cache-to: type=gha,mode=max,scope=programeai-site
+
+      # O scp falha se o diretório não existir, e num primeiro deploy ele nunca
+      # existe. Criar aqui evita um passo manual que só é lembrado errando.
+      - name: Preparar o diretório de deploy
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          script: mkdir -p ${{ secrets.DEPLOY_DIR }}
+
+      - name: Enviar o compose para a VPS
+        uses: appleboy/scp-action@v0.1.7
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          source: "site/docker-compose.site.yml"
+          target: ${{ secrets.DEPLOY_DIR }}
+          strip_components: 1
+
+      - name: Publicar
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.SSH_HOST }}
+          username: ${{ secrets.SSH_USER }}
+          key: ${{ secrets.SSH_KEY }}
+          port: ${{ secrets.SSH_PORT }}
+          # Segredos por env, nunca interpolados direto no script.
+          envs: IMAGE_TAG,DOCKERHUB_USERNAME,SITE_DOMAIN,ACME_RESOLVER,CRM_LEADS_URL,CRM_LEADS_TOKEN,LEADS_WEBHOOK_URL,SMTP_HOST,SMTP_PORT,SMTP_SECURE,SMTP_USER,SMTP_PASSWORD,MAIL_FROM
+          script: |
+            set -e
+            cd ${{ secrets.DEPLOY_DIR }}
+
+            # Gera o .env consumido pelo docker-compose.site.yml
+            umask 077
+            cat > .env <<EOF
+            IMAGE_TAG=${IMAGE_TAG:-latest}
+            DOCKERHUB_USERNAME=${DOCKERHUB_USERNAME}
+            SITE_DOMAIN=${SITE_DOMAIN}
+            ACME_RESOLVER=${ACME_RESOLVER}
+            CRM_LEADS_URL=${CRM_LEADS_URL}
+            CRM_LEADS_TOKEN=${CRM_LEADS_TOKEN}
+            LEADS_WEBHOOK_URL=${LEADS_WEBHOOK_URL}
+            SMTP_HOST=${SMTP_HOST}
+            SMTP_PORT=${SMTP_PORT}
+            SMTP_SECURE=${SMTP_SECURE}
+            SMTP_USER=${SMTP_USER}
+            SMTP_PASSWORD=${SMTP_PASSWORD}
+            MAIL_FROM=${MAIL_FROM}
+            EOF
+
+            # Um "$" dentro de um secret quebra o compose em silêncio: ele
+            # interpola os valores lidos do .env, então `abc$FOO123` chega ao
+            # container como `abc`. Foi o que truncou a senha de SMTP do CRM em
+            # 27/07/2026 e derrubou todo o envio de e-mail sem um único erro.
+            # `$$` é o escape que o compose desfaz de volta para um "$" literal.
+            sed -i 's/\$/$$/g' .env
+
+            docker compose -f docker-compose.site.yml pull site
+            docker compose -f docker-compose.site.yml up -d --remove-orphans
+            docker image prune -af
+            docker compose -f docker-compose.site.yml ps
+        env:
+          IMAGE_TAG: ${{ inputs.tag }}
+          DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
+          SITE_DOMAIN: ${{ secrets.SITE_DOMAIN }}
+          ACME_RESOLVER: ${{ secrets.ACME_RESOLVER }}
+          CRM_LEADS_URL: ${{ secrets.CRM_LEADS_URL }}
+          CRM_LEADS_TOKEN: ${{ secrets.CRM_LEADS_TOKEN }}
+          LEADS_WEBHOOK_URL: ${{ secrets.LEADS_WEBHOOK_URL }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_SECURE: ${{ secrets.SMTP_SECURE }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          MAIL_FROM: ${{ secrets.MAIL_FROM }}
+
+      - name: Conferir que o site respondeu
+        run: |
+          dominio="${{ secrets.SITE_DOMAIN }}"
+          # A primeira emissão do certificado pelo Let's Encrypt leva alguns
+          # segundos: sem a espera, este passo falharia num deploy que deu certo.
+          for tentativa in 1 2 3 4 5 6; do
+            codigo=$(curl -sS -o /dev/null -w "%{http_code}" "https://${dominio}/" || echo 000)
+            echo "tentativa ${tentativa}: HTTP ${codigo}"
+            [ "$codigo" = "200" ] && exit 0
+            sleep 10
+          done
+          echo "O site não respondeu 200 em https://${dominio}/"
+          exit 1
