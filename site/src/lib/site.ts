@@ -5,7 +5,19 @@ export const site = {
   email: "atendimento@programeai.com",
   telefone: "+55 (84) 99939-8021",
   github: "https://github.com/Edsonalencar",
+  instagram: "https://www.instagram.com/programeai/",
 } as const;
+
+/**
+ * Perfis que confirmam a entidade fora do site. Alimentam o `sameAs` dos dados
+ * estruturados, e é isso que faz um buscador (ou um modelo de linguagem) ligar
+ * o site à mesma empresa que aparece em outro lugar.
+ *
+ * Regra pra entrar aqui: o perfil precisa existir, estar atualizado e apontar
+ * de volta pro site. Link que não volta não confirma nada, e perfil abandonado
+ * enfraquece a entidade em vez de reforçar.
+ */
+export const perfis = [site.github, site.instagram] as const;
 
 /**
  * Rotas do site. Existir aqui evita string de caminho solta no componente, que
@@ -36,6 +48,13 @@ export const rotas = {
 export const apps = {
   crm: "https://crm.programeai.com.br",
   crmLogin: "https://crm.programeai.com.br/login",
+  /*
+    Com `www` porque é o endereço canônico dos dois: o domínio sem `www`
+    redireciona pra ele. Gravar o destino final poupa um salto de redirecionamento
+    em cada clique e evita que o navegador descarte o `rel` no meio do caminho.
+  */
+  mindSafe: "https://www.mindsafe.com.br",
+  fincat: "https://www.fincat.com.br",
 } as const;
 
 /** Monta o link do WhatsApp já com a mensagem de entrada, pra saber de onde veio o lead. */

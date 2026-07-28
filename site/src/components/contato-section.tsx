@@ -150,11 +150,26 @@ export function SiteFooter() {
                 {site.email}
               </a>
             </li>
+            {/*
+              Os perfis externos ficam no rodapé, e não só no schema: um perfil
+              só confirma a marca quando o site aponta pra ele e ele aponta de
+              volta. Link declarado num lado só é meia prova.
+            */}
+            <li>
+              <a
+                href={site.instagram}
+                target="_blank"
+                rel="noopener noreferrer me"
+                className="transition-colors hover:text-teal"
+              >
+                Instagram
+              </a>
+            </li>
             <li>
               <a
                 href={site.github}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer me"
                 className="transition-colors hover:text-teal"
               >
                 GitHub

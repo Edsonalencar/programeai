@@ -122,11 +122,8 @@ export const projetos: Projeto[] = [
     largura: 1919,
     altura: 922,
     alt: "Página inicial do Mind Safe, SaaS de gestão de clínica para psicólogos",
-    /*
-      Sem `externo` de propósito: o endereço público do Mind Safe não está
-      registrado em _memoria/empresa.md e link de produto não se adivinha.
-      Quando o Edson confirmar a URL, ela entra aqui.
-    */
+    externo: apps.mindSafe,
+    externoRotulo: "mindsafe.com.br",
   },
   {
     slug: "fincat",
@@ -145,5 +142,7 @@ export const projetos: Projeto[] = [
     largura: 1919,
     altura: 922,
     alt: "Página inicial do FinCat, com projeção de fechamento do mês e lançamentos registrados por WhatsApp",
+    externo: apps.fincat,
+    externoRotulo: "fincat.com.br",
   },
 ];

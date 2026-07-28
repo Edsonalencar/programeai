@@ -3,8 +3,10 @@
   pela Server Action, então nada aqui (nem token, nem URL) chega ao navegador.
 
   A decisão de produto é que o lead nasce dentro do ProgrameAi CRM, que é o
-  nosso próprio sistema. O CRM ainda não expõe o endpoint de ingestão, então
-  este arquivo já está escrito pra ele e escolhe o destino em cascata:
+  nosso próprio sistema. O endpoint existe desde a fase de ingestão externa
+  (`POST /api/v1/leads/intake`, documentado em `apps/api/ENDPOINTS.md` do CRM):
+  ele cria o cliente com status LEAD, o contato principal, deduplica por telefone
+  e notifica o dono na hora. Este arquivo escolhe o destino em cascata:
 
     1. CRM, quando `CRM_LEADS_URL` e `CRM_LEADS_TOKEN` existirem no ambiente.
     2. Webhook genérico, quando `LEADS_WEBHOOK_URL` existir. É a ponte pra hoje:
@@ -27,9 +29,13 @@ const ORIGEM_CRM: Record<Lead["origem"], string> = {
 };
 
 /**
- * Corpo da requisição, e portanto o contrato que o endpoint do CRM precisa
- * aceitar quando existir. Campo sem valor vai como `null` e não como string
- * vazia, pra diferenciar "não perguntamos" de "perguntamos e veio em branco".
+ * Corpo da requisição, e portanto o contrato do endpoint de ingestão do CRM
+ * (`IntakeLeadDto`, do outro lado). Os nomes dos campos são os mesmos nos dois
+ * repositórios, e o CRM recusa com 400 qualquer campo que não conheça: renomear
+ * algo aqui derruba a captação em produção sem quebrar teste nenhum daqui.
+ *
+ * Campo sem valor vai como `null` e não como string vazia, pra diferenciar "não
+ * perguntamos" de "perguntamos e veio em branco".
  */
 export type PayloadLead = {
   nome: string;
@@ -51,6 +57,15 @@ export type PayloadLead = {
    */
   qualificacao: RespostasQuiz | null;
   /**
+   * Só o cenário que a qualificação apontou, em uma linha.
+   *
+   * Duplica a primeira linha do `resumo` de propósito: o CRM usa este campo no
+   * corpo da notificação, que chega no celular. Fazer o CRM recortar isso do
+   * texto do resumo amarraria o formato do aviso ao formato do resumo, e mudar
+   * uma frase aqui quebraria o outro lado em silêncio.
+   */
+  cenario: string | null;
+  /**
    * As mesmas respostas por extenso, com pergunta e resposta em texto corrido, e
    * o cenário que o diagnóstico apontou.
    *
@@ -66,9 +81,10 @@ function montarPayload(lead: Lead): PayloadLead {
   const ouNulo = (valor: string) => (valor ? valor : null);
   const temQuiz = Object.keys(lead.qualificacao).length > 0;
 
+  const cenario = temQuiz ? diagnosticar(lead.qualificacao).titulo : "";
   const resumo = temQuiz
     ? [
-        `Cenário identificado: ${diagnosticar(lead.qualificacao).titulo}`,
+        `Cenário identificado: ${cenario}`,
         "",
         resumirRespostas(lead.qualificacao),
       ].join("\n")
@@ -86,6 +102,7 @@ function montarPayload(lead: Lead): PayloadLead {
     pagina: lead.pagina,
     recebidoEm: new Date().toISOString(),
     qualificacao: temQuiz ? lead.qualificacao : null,
+    cenario: ouNulo(cenario),
     resumo: ouNulo(resumo),
   };
 }
