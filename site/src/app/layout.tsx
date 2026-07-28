@@ -44,11 +44,14 @@ export const metadata: Metadata = {
     o que fazia o ícone da marca nunca aparecer.
     SVG declarado primeiro: navegador moderno prefere o vetorial e o .ico fica
     de reserva pra quem não suporta.
+    Os dois saem de public/icon_logo.svg, que é a marca original. O .ico carrega
+    de 16 a 256 px pro navegador pegar o tamanho pronto em vez de reduzir o
+    maior e embaçar o traço fino da marca.
   */
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/favicon.ico", sizes: "256x256" },
+      { url: "/favicon.ico", sizes: "16x16 32x32 48x48 64x64 128x128 256x256" },
     ],
   },
   openGraph: {
