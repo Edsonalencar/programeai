@@ -30,6 +30,24 @@ Frentes iniciais pra estruturar a presença:
 3. Link in bio
 4. Carrosséis pro Instagram (produção recorrente)
 
+### Onde a energia vai (decidido em 28/07/2026)
+
+Energia recorrente de conteúdo e presença vai para o **Agenda Cheia**, porque é
+onde há cliente agora. A ProgrameAi recebe **estrutura perene** (páginas de
+serviço, dúvidas, case, "como eu trabalho") e não uma esteira de conteúdo.
+Construir e alimentar são coisas diferentes: as duas marcas ganham estrutura, só o
+nicho é alimentado.
+
+Consequências práticas:
+- Dois artigos por mês, alternados: dia 1 a ProgrameAi, dia 15 o Agenda Cheia.
+- Mês ruim entrega só o do Agenda Cheia.
+- Instagram próprio para a sub-marca, porque o mercado de harmonização vive no
+  Instagram médico. O perfil da ProgrameAi passa a ter cadência baixa.
+- O `/blog` institucional só nasce se houver inventário de artigo, porque rota com
+  seis meses de silêncio é pior que rota nenhuma.
+
+Desenho completo em [`../site/ARQUITETURA.md`](../site/ARQUITETURA.md) §7.
+
 ## Pra tirar das costas
 
 **Prospecção de clientes** — tarefa semanal que trava. Candidata a virar skill própria via `/mapear-rotinas`.
