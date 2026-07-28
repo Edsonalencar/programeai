@@ -1,12 +1,16 @@
 "use server";
 
+import { enviarEmail } from "@/lib/email";
+import { emailDeDiagnostico } from "@/lib/email-diagnostico";
 import { entregarLead } from "@/lib/entrega-lead";
+import { diagnosticar } from "@/lib/quiz";
 import {
   CAMPO_ARMADILHA,
   CAMPOS_POR_ORIGEM,
   ESTADO_INICIAL,
   validarLead,
   type EstadoFormulario,
+  type Lead,
   type OrigemLead,
 } from "@/lib/leads";
 
@@ -35,6 +39,37 @@ function sucesso(origem: OrigemLead) {
   return origem === "agenda-cheia"
     ? "Recebi seus dados. Eu mesmo te chamo no WhatsApp pra marcar os quinze minutos de conversa."
     : "Recebi seus dados. Eu mesmo respondo no WhatsApp pra entender o que o seu negócio precisa.";
+}
+
+/**
+ * Manda a leitura por e-mail pra quem deixou endereço.
+ *
+ * Só acontece quando os dois existem: e-mail informado (é campo opcional) e
+ * respostas do quiz (o Agenda Cheia ainda usa formulário, e formulário não gera
+ * diagnóstico). Sem os dois, não há o que entregar e a função sai calada.
+ *
+ * **Nunca lança.** Neste ponto o lead já está no CRM, e a pessoa já está vendo o
+ * diagnóstico na tela: derrubar a resposta por causa de um SMTP fora do ar
+ * transformaria um problema de e-mail em lead perdido. A falha vai pro log com o
+ * mesmo prefixo do resto da captação, pra ser achada depois.
+ */
+async function enviarDiagnostico(lead: Lead) {
+  if (!lead.email || Object.keys(lead.qualificacao).length === 0) return;
+
+  try {
+    const resultado = await enviarEmail(
+      emailDeDiagnostico({
+        nome: lead.nome,
+        email: lead.email,
+        diagnostico: diagnosticar(lead.qualificacao),
+      }),
+    );
+    if (resultado.status === "desabilitado") {
+      console.warn("[lead] SMTP não configurado: diagnóstico não foi enviado.");
+    }
+  } catch (erro) {
+    console.error("[lead] falha ao enviar o diagnóstico por e-mail:", erro);
+  }
 }
 
 export async function registrarLead(
@@ -84,6 +119,14 @@ export async function registrarLead(
       valores: ecoar(formData, origem),
     };
   }
+
+  /*
+    Depois de o lead estar entregue, e nunca antes: a ordem é o que garante que
+    uma falha de e-mail não custe o lead. Aguardado (e não solto em segundo
+    plano) porque o runtime pode encerrar a invocação assim que a ação retorna,
+    e promessa pendente nesse momento morre sem enviar e sem log.
+  */
+  await enviarDiagnostico(validacao.lead);
 
   return { ...ESTADO_INICIAL, status: "enviado", mensagem: sucesso(origem) };
 }

@@ -411,8 +411,8 @@ function PassoContato({ acao, pendente, estado, respostas }: PropsContato) {
         Pronto. Pra quem eu mando a leitura?
       </h3>
       <p className="text-apoio mt-2.5 max-w-[52ch] text-muted text-pretty">
-        Você responde no WhatsApp e eu te mando o diagnóstico por lá. Sem
-        cadastro, sem lista de e-mail.
+        Eu te mando a leitura no WhatsApp. Se deixar o e-mail, mando também por
+        escrito, pra você reler e mostrar a quem decide com você.
       </p>
 
       <div className="mt-7 grid gap-5 sm:grid-cols-2">
@@ -463,6 +463,38 @@ function PassoContato({ acao, pendente, estado, respostas }: PropsContato) {
           ) : null}
         </div>
 
+        {/*
+          E-mail é opcional de propósito: campo obrigatório a mais é gente que
+          desiste no último passo, e o retorno de verdade acontece no WhatsApp.
+          O que o rótulo faz é dizer o que a pessoa GANHA ao preencher, porque
+          "e-mail (opcional)" sem motivo nenhum quase ninguém preenche.
+        */}
+        <div className="sm:col-span-2">
+          <label htmlFor="quiz-email" className={ROTULO}>
+            E-mail
+            <span className="font-normal text-muted/70">
+              {" "}
+              (opcional, pra receber a leitura por escrito)
+            </span>
+          </label>
+          <input
+            id="quiz-email"
+            name="email"
+            type="email"
+            autoComplete="email"
+            defaultValue={estado.valores.email ?? ""}
+            aria-invalid={Boolean(estado.erros.email)}
+            aria-describedby={estado.erros.email ? "quiz-email-erro" : undefined}
+            placeholder="seu@email.com"
+            className={`${CAMPO} mt-2 ${estado.erros.email ? "border-alerta" : ""}`}
+          />
+          {estado.erros.email ? (
+            <p id="quiz-email-erro" className="text-apoio mt-1.5 text-alerta">
+              {estado.erros.email}
+            </p>
+          ) : null}
+        </div>
+
         <div className="sm:col-span-2">
           <label htmlFor="quiz-mensagem" className={ROTULO}>
             Algo que eu deva saber antes
@@ -497,8 +529,15 @@ function PassoContato({ acao, pendente, estado, respostas }: PropsContato) {
         >
           {pendente ? "Lendo suas respostas..." : "Ver meu diagnóstico"}
         </button>
-        <p className="text-apoio text-center text-muted sm:text-right">
-          Seus dados ficam comigo, só pra responder seu contato.
+        {/*
+          A frase diz TODOS os usos do dado, inclusive o envio ocasional. É o
+          consentimento sendo dado onde o dado é coletado, e é o que sustenta o
+          e-mail de nutrição depois. Prometer "só pra responder seu contato" e
+          mandar carta quinzenal seria quebrar a promessa que a própria página fez.
+        */}
+        <p className="text-apoio max-w-[46ch] text-center text-muted sm:text-right">
+          Seus dados ficam comigo. Deixando o e-mail, mando a leitura e, de vez
+          em quando, o que aprendo resolvendo isso. Você sai quando quiser.
         </p>
       </div>
     </form>
